@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ใบงานโจทย์ปัญหา ป.1: เทคนิค Whole-Part Model</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Sarabun', sans-serif; }
+    body { background-color: #f4f7f6; color: #222; margin: 0; padding: 20px; line-height: 1.6; }
+    .container { max-width: 850px; margin: 0 auto; background: #fff; padding: 35px 40px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .print-bar { text-align: right; margin-bottom: 15px; }
+    .btn-print { background-color: #0d9488; color: white; border: none; padding: 10px 20px; font-size: 16px; font-weight: 600; border-radius: 8px; cursor: pointer; }
+    .btn-print:hover { background-color: #0f766e; }
+    header { text-align: center; border-bottom: 2px solid #0d9488; padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { font-size: 22px; margin: 0 0 6px 0; color: #0f766e; }
+    .subtitle { font-size: 15px; color: #555; margin: 0 0 12px 0; font-weight: 600; }
+    .student-info { display: flex; justify-content: space-between; font-size: 16px; margin-top: 10px; }
+    .problem-card { border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 18px 20px; margin-bottom: 22px; page-break-inside: avoid; }
+    .problem-title { font-size: 17px; font-weight: 700; margin-bottom: 12px; color: #1e293b; }
+    .step-label { font-size: 14px; font-weight: 700; color: #0f766e; margin-bottom: 6px; display: block; }
+    .step1-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: #f8fafc; padding: 10px 12px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 14px; font-size: 15px; }
+    .model-workspace { border: 1.5px dashed #94a3b8; border-radius: 8px; height: 125px; margin-bottom: 14px; background-color: #fafafa; display: flex; align-items: center; justify-content: center; }
+    .model-workspace::after { content: "พื้นที่วาง Whole-Part Model (ส่วนรวม - ส่วนย่อย)"; color: #cbd5e1; font-size: 14px; }
+    .step3-container { display: flex; gap: 16px; align-items: stretch; }
+    .equation-box { flex: 1.4; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 12px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 16px; }
+    .scratch-box { flex: 1; border: 1.5px solid #94a3b8; border-radius: 8px; padding: 6px 10px; min-height: 115px; background-image: linear-gradient(to right, #f1f5f9 1px, transparent 1px), linear-gradient(to bottom, #f1f5f9 1px, transparent 1px); background-size: 20px 20px; }
+    .scratch-title { font-size: 12px; font-weight: 700; color: #64748b; background: #fff; padding: 0 6px; border-radius: 4px; border: 1px solid #cbd5e1; display: inline-block; }
+    .answer-section { page-break-before: always; margin-top: 30px; }
+    .answer-header { text-align: center; border-bottom: 2px solid #f59e0b; padding-bottom: 10px; margin-bottom: 20px; }
+    .answer-header h2 { color: #b45309; margin: 0; font-size: 20px; }
+    .answer-card { border: 1px solid #fde68a; background: #fffbeb; border-radius: 8px; padding: 14px 18px; margin-bottom: 14px; page-break-inside: avoid; }
+    .answer-card p { margin: 4px 0; font-size: 15px; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; padding: 10px 15px; max-width: 100%; }
+      .no-print { display: none !important; }
+      .model-workspace::after { content: ""; }
+      .model-workspace { background-color: #fff; border-color: #64748b; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="print-bar no-print">
+    <button class="btn-print" onclick="window.print()">🖨 พิมพ์ใบงาน (Print)</button>
+  </div>
+  <header>
+    <h1>แบบฝึกหัดโจทย์ปัญหา ป.1 (ผลลัพธ์ไม่เกิน 100)</h1>
+    
+    <div class="student-info">
+      <span>ชื่อ-สกุล: ...........................................................................</span>
+      <span>ชั้น: ป.1/........ เลขที่: ........</span>
+    </div>
+  </header>
+  <!-- ข้อ 1-5 และหน้าเฉลย (Whole-Part Model ป.1) -->
+  <div class="problem-card">
+    <div class="problem-title">1. ใบบัวมีลูกแก้วสีแดง 38 ลูก มีลูกแก้วสีฟ้า 25 ลูก ใบบัวมีลูกแก้วทั้งหมดกี่ลูก</div>
+    <br /><br />
+  
+  </div>
+  
+   <div class="problem-card">
+    <div class="problem-title">2. ตะกร้าใบหนึ่งมีผลไม้ทั้งหมด 74 ผล เป็นมะม่วง 46 ผล ที่เหลือเป็นชมพู่กี่ผล</div>
+    <br /><br /><br />
+    
+    
+  </div>
+   <div class="problem-card">
+    <div class="problem-title">3. พ่อเลี้ยงปลาหางนกยูง 53 ตัว ซื้อมาเพิ่มอีกจำนวนหนึ่ง ทำให้มีปลาทั้งหมด 81 ตัว พ่อซื้อปลามาเพิ่มกี่ตัว</div>
+    <br /><br /><br />
+
+    
+</div>
+  <div class="problem-card">
+    <div class="problem-title">4. แม่ทำขนมชั้น 49 ชิ้น และทำขนมตาล 36 ชิ้น แม่ทำขนมทั้งหมดกี่ชิ้น</div>
+    <br /><br /><br />
+
+    </div>
+    <div class="problem-card">
+    <div class="problem-title">5. ในกล่องมีดินสอสีทั้งหมด 90 แท่ง แบ่งให้น้องไป 37 แท่ง จะเหลือดินสอสีในกล่องกี่แท่ง</div>
+    <br /><br /><br />
+
+    </div>
+    
+</body>
+</html>
+
