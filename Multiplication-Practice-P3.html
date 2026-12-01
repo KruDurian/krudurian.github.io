@@ -1,0 +1,347 @@
+<style>
+  .container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 10px 0;
+    background: transparent;
+    box-shadow: none;
+    font-family: 'Sarabun', sans-serif;
+    color: #333;
+  }
+  .top-bar {
+    text-align: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 15px;
+  }
+  .info-text { 
+    font-size: 14px; 
+    color: #666; 
+    margin: 0;
+  }
+  .bottom-bar {
+    text-align: center;
+    margin-top: 30px;
+    border-top: 2px solid #eee;
+    padding-top: 20px;
+  }
+  .score-display {
+    font-size: 22px;
+    font-weight: bold;
+    color: #2ec4b6;
+    margin-bottom: 15px;
+    min-height: 33px;
+  }
+  .controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-check { background-color: #4a90e2; color: white; }
+  .btn-random { background-color: #ff6f61; color: white; }
+  .btn-print { background-color: #2ec4b6; color: white; }
+  .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  
+  .problem-box {
+    border: 2px solid #eef2f5;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    position: relative;
+    background-color: #ffffff;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+  }
+  .problem-header {
+    font-weight: bold;
+    color: #ff6f61;
+    font-size: 16px;
+    margin-bottom: 15px;
+  }
+  .math-display {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: right;
+    width: 160px;
+    margin: 0 auto 15px auto;
+    line-height: 1.4;
+    letter-spacing: 4px;
+  }
+  .multiply-line {
+    border-bottom: 2px solid #333;
+    position: relative;
+    padding-bottom: 4px;
+  }
+  .operator {
+    position: absolute;
+    left: -25px;
+  }
+  .scratchpad-container {
+    border: 2px dashed #ffb03b;
+    border-radius: 8px;
+    background-color: #fff9f2;
+    margin: 15px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .scratchpad-title-bar {
+    background-color: #ffe6cc;
+    color: #d97706;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .btn-clear {
+    background-color: #ffffff;
+    color: #ff6f61;
+    border: 1px solid #ff6f61;
+    padding: 2px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .scratchpad-canvas {
+    display: block;
+    width: 100%;
+    height: 280px; 
+    cursor: crosshair;
+    touch-action: none;
+  }
+  .choices-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+  }
+  .choice-btn {
+    background-color: #ffffff;
+    border: 1px solid #ced4da;
+    padding: 12px 10px;
+    font-size: 16px;
+    font-family: monospace;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    color: #333;
+  }
+  .choice-btn:hover { background-color: #f1f3f5; }
+  .choice-btn.selected { border: 2px solid #4a90e2; background-color: #e6f0fa; }
+  .choice-btn.correct { background-color: #2ec4b6 !important; color: white !important; border-color: #2ec4b6; }
+  .choice-btn.wrong { background-color: #e63946 !important; color: white !important; border-color: #e63946; opacity: 0.6; }
+
+  @media print {
+    .container { box-shadow: none; max-width: 100%; padding: 0; }
+    .top-bar, .bottom-bar { display: none; }
+    .scratchpad-container { border: 1px dashed #ccc; background: none; }
+    .btn-clear { display: none; }
+    .choices-grid { display: none; } 
+    .problem-box { page-break-inside: avoid; border: 1px solid #ccc; }
+  }
+</style>
+
+<div class="container">
+  <div class="top-bar">
+    <p class="info-text">Grade 3 Math Worksheets: Draw and solve the multiplication problems directly on your screen!</p>
+  </div>
+
+  <div id="worksheet-content"></div>
+
+  <div class="bottom-bar">
+    <div class="score-display" id="score-text"></div>
+    <div class="controls">
+      <!-- สลับปุ่ม Check Answers มาไว้เป็นอันดับแรกตามคำขอเรียบร้อยครับ -->
+      <button class="btn btn-check" onclick="checkAllAnswers()">🔍 Check Answers</button>
+      <button class="btn btn-random" onclick="initWorksheet()">🎲 New Problems</button>
+      <button class="btn btn-print" onclick="window.print()">🖨️ Print (A4)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentProblems = [];
+
+function getRandomRange(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function initWorksheet() {
+  const content = document.getElementById('worksheet-content');
+  document.getElementById('score-text').innerHTML = ''; 
+  content.innerHTML = '';
+  currentProblems = [];
+
+  for (let i = 1; i <= 2; i++) {
+    let num1, num2;
+    
+    if (i === 1) {
+      num1 = getRandomRange(1000, 9999);
+      num2 = getRandomRange(2, 9);      
+    } else {
+      num1 = getRandomRange(11, 99);    
+      num2 = getRandomRange(11, 99);    
+    }
+
+    const ans = num1 * num2;
+
+    let distractors = [ans - 100, ans + 100, ans - 10, ans + 10, ans + 200];
+    distractors = distractors.filter(v => v !== ans && v > 0).sort(() => 0.5 - Math.random()).slice(0, 2);
+    const choices = [ans, ...distractors].sort(() => 0.5 - Math.random());
+
+    currentProblems.push({ id: i, num1, num2, ans, userSelected: null, checked: false });
+
+    const probHTML = `
+      <div class="problem-box" id="prob-box-${i}">
+        <div class="problem-header">Question ${i}</div>
+        
+        <div class="math-display">
+          <div>${num1}</div>
+          <div class="multiply-line"><span class="operator">×</span>${num2}</div>
+        </div>
+
+        <div class="scratchpad-container">
+          <div class="scratchpad-title-bar">
+            <span>✍️ Scratchpad for Question ${i}</span>
+            <button class="btn-clear" onclick="clearCanvas(${i})">Clear</button>
+          </div>
+          <canvas id="canvas-${i}" class="scratchpad-canvas"></canvas>
+        </div>
+
+        <div class="choices-grid" id="choices-${i}">
+          ${choices.map(choice => `
+            <button class="choice-btn" data-value="${choice}" onclick="selectChoice(this, ${i}, ${choice})">
+              ${choice.toLocaleString()}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+    content.insertAdjacentHTML('beforeend', probHTML);
+    setupCanvas(i);
+  }
+}
+
+function setupCanvas(id) {
+  const canvas = document.getElementById(`canvas-${id}`);
+  const ctx = canvas.getContext('2d');
+
+  function resizeCanvas() {
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#2d3748';
+  }
+  
+  setTimeout(resizeCanvas, 150);
+
+  let isDrawing = false;
+
+  canvas.addEventListener('pointerdown', (e) => {
+    isDrawing = true;
+    const rect = canvas.getBoundingClientRect();
+    ctx.beginPath();
+    ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+    canvas.setPointerCapture(e.pointerId); 
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (!isDrawing) return;
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+    ctx.stroke();
+  });
+
+  canvas.addEventListener('pointerup', (e) => {
+    if (!isDrawing) return;
+    isDrawing = false;
+    canvas.releasePointerCapture(e.pointerId);
+  });
+
+  canvas.addEventListener('pointercancel', (e) => {
+    isDrawing = false;
+    canvas.releasePointerCapture(e.pointerId);
+  });
+}
+
+function clearCanvas(id) {
+  const canvas = document.getElementById(`canvas-${id}`);
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+function selectChoice(btn, probId, value) {
+  const prob = currentProblems.find(p => p.id === probId);
+  if (prob.checked) return; 
+
+  prob.userSelected = value;
+
+  const grid = document.getElementById(`choices-${probId}`);
+  grid.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function checkAllAnswers() {
+  let score = 0;
+  let totalAnswered = 0;
+
+  currentProblems.forEach(prob => {
+    if (prob.userSelected !== null) {
+      totalAnswered++;
+    }
+    if (prob.userSelected === prob.ans) {
+      score++;
+    }
+
+    if (prob.checked) return; 
+    if (prob.userSelected === null) return; 
+
+    const grid = document.getElementById(`choices-${prob.id}`);
+    const buttons = grid.querySelectorAll('.choice-btn');
+
+    buttons.forEach(btn => {
+      const btnValue = parseInt(btn.getAttribute('data-value'));
+      btn.classList.remove('selected');
+
+      if (btnValue === prob.ans) {
+        btn.classList.add('correct');
+      }
+      if (btnValue === prob.userSelected && btnValue !== prob.ans) {
+        btn.classList.add('wrong');
+      }
+    });
+
+    prob.checked = true; 
+  });
+
+  const scoreText = document.getElementById('score-text');
+  if (totalAnswered < currentProblems.length) {
+    scoreText.style.color = '#ff6f61';
+    scoreText.innerHTML = '⚠️ Please select answers for all questions before checking.';
+  } else {
+    scoreText.style.color = '#2ec4b6';
+    scoreText.innerHTML = `💯 Congratulations! Your total score is: ${score} / ${currentProblems.length} points`;
+  }
+}
+
+window.onload = initWorksheet;
+</script>
