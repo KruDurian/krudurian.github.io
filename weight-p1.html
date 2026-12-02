@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบฝึกหัดหน่วยน้ำหนัก ป.1</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            color: #222;
+        }
+        .toolbar {
+            max-width: 210mm;
+            margin: 0 auto 20px auto;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        button {
+            font-family: 'Sarabun', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .btn-print {
+            background-color: #2563eb;
+            color: white;
+        }
+        .btn-print:hover {
+            background-color: #1d4ed8;
+        }
+        .btn-answer {
+            background-color: #10b981;
+            color: white;
+        }
+        .btn-answer:hover {
+            background-color: #059669;
+        }
+        .sheet {
+            background: white;
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            padding: 18mm 20mm;
+            box-sizing: border-box;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            border-radius: 4px;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #333;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+        .header h1 {
+            margin: 0 0 8px 0;
+            font-size: 22px;
+        }
+        .student-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            margin-top: 10px;
+        }
+        .rule-box {
+            background-color: #fef9c3;
+            border: 2px dashed #eab308;
+            border-radius: 10px;
+            padding: 10px 16px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-around;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        h2 {
+            font-size: 17px;
+            background-color: #e0f2fe;
+            padding: 6px 12px;
+            border-radius: 6px;
+            margin: 16px 0 12px 0;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 30px;
+            font-size: 16px;
+            padding: 0 10px;
+        }
+        .blank {
+            display: inline-block;
+            width: 65px;
+            border-bottom: 1.5px dotted #333;
+            text-align: center;
+            font-weight: bold;
+            color: #dc2626;
+        }
+        .matching-area {
+            width: 80%;
+            margin: 12px auto;
+            font-size: 16px;
+        }
+        .match-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .match-left {
+            width: 120px;
+            text-align: right;
+            padding-right: 15px;
+        }
+        .match-right {
+            width: 120px;
+            text-align: left;
+            padding-left: 15px;
+        }
+        .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: #333;
+            border-radius: 50%;
+        }
+        .word-problems {
+            padding: 0 10px;
+            font-size: 16px;
+        }
+        .word-problems p {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        .ans-text {
+            display: none;
+        }
+        .show-ans .ans-text {
+            display: inline;
+        }
+        .answer-key-box {
+            display: none;
+            margin-top: 20px;
+            padding: 12px;
+            border: 1.5px solid #10b981;
+            border-radius: 8px;
+            background-color: #ecfdf5;
+            font-size: 14px;
+        }
+        .show-ans .answer-key-box {
+            display: block;
+        }
+
+        /* ตั้งค่าสำหรับสั่งพิมพ์ลงกระดาษ A4 */
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .toolbar {
+                display: none;
+            }
+            .sheet {
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                min-height: auto;
+                padding: 10mm 15mm;
+            }
+            .rule-box, h2 {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toolbar">
+        <button class="btn-answer" onclick="toggleAnswer()">👁️ แสดง / ซ่อนเฉลย</button>
+        <button class="btn-print" onclick="window.print()">🖨️ พิมพ์ใบงาน</button>
+    </div>
+
+    <div class="sheet" id="worksheet">
+        <div class="header">
+            <h1>แบบฝึกหัดคณิตศาสตร์ ป.1 เรื่อง การเปลี่ยนหน่วยน้ำหนัก</h1>
+            <div class="student-info">
+                <span>ชื่อ-นามสกุล: ........................................................................</span>
+                <span>ชั้น ป.1/...... เลขที่ ........</span>
+            </div>
+        </div>
+
+        <div class="rule-box">
+            <span>📌 1 ขีด = 100 กรัม</span>
+            <span>📌 1 กิโลกรัม = 10 ขีด</span>
+            <span>📌 1 กิโลกรัม = 1,000 กรัม</span>
+        </div>
+
+        <h2>ตอนที่ 1: เติมตัวเลขลงในช่องว่างให้ถูกต้อง</h2>
+        <div class="grid-2col">
+            <div>1. 1 ขีด = <span class="blank"><span class="ans-text">100</span></span> กรัม</div>
+            <div>6. 300 กรัม = <span class="blank"><span class="ans-text">3</span></span> ขีด</div>
+            <div>2. 4 ขีด = <span class="blank"><span class="ans-text">400</span></span> กรัม</div>
+            <div>7. 800 กรัม = <span class="blank"><span class="ans-text">8</span></span> ขีด</div>
+            <div>3. 7 ขีด = <span class="blank"><span class="ans-text">700</span></span> กรัม</div>
+            <div>8. 10 ขีด = <span class="blank"><span class="ans-text">1</span></span> กิโลกรัม</div>
+            <div>4. 1 กิโลกรัม = <span class="blank"><span class="ans-text">10</span></span> ขีด</div>
+            <div>9. 1,000 กรัม = <span class="blank"><span class="ans-text">1</span></span> กิโลกรัม</div>
+            <div>5. 1 กิโลกรัม = <span class="blank"><span class="ans-text">1,000</span></span> กรัม</div>
+            <div>10. 1 กิโลกรัม 2 ขีด = <span class="blank"><span class="ans-text">12</span></span> ขีด</div>
+        </div>
+
+        <h2>ตอนที่ 2: โยงเส้นจับคู่น้ำหนักที่เท่ากัน</h2>
+        <div class="matching-area">
+            <div class="match-row">
+                <div class="match-left">5 ขีด</div>
+                <span class="dot"></span>
+                <div style="flex:1"></div>
+                <span class="dot"></span>
+                <div class="match-right">1,000 กรัม</div>
+            </div>
+            <div class="match-row">
+                <div class="match-left">10 ขีด</div>
+                <span class="dot"></span>
+                <div style="flex:1"></div>
+                <span class="dot"></span>
+                <div class="match-right">9 ขีด</div>
+            </div>
+            <div class="match-row">
+                <div class="match-left">900 กรัม</div>
+                <span class="dot"></span>
+                <div style="flex:1"></div>
+                <span class="dot"></span>
+                <div class="match-right">500 กรัม</div>
+            </div>
+            <div class="match-row">
+                <div class="match-left">2 กิโลกรัม</div>
+                <span class="dot"></span>
+                <div style="flex:1"></div>
+                <span class="dot"></span>
+                <div class="match-right">20 ขีด</div>
+            </div>
+        </div>
+
+        <h2>ตอนที่ 3: โจทย์ปัญหาชวนคิด</h2>
+        <div class="word-problems">
+            <p>1. แม่ซื้อเงาะหนัก <b>6 ขีด</b> คิดเป็นน้ำหนักกี่กรัม?<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<b>ตอบ</b> <span class="blank"><span class="ans-text">600</span></span> กรัม</p>
+
+            <p>2. พ่อชั่งน้ำหนักส้มได้ <b>1 กิโลกรัม 5 ขีด</b> คิดเป็นน้ำหนักกี่ขีด?<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<b>ตอบ</b> <span class="blank"><span class="ans-text">15</span></span> ขีด</p>
+
+            <p>3. ขนมถุงหนึ่งหนัก <b>400 กรัม</b> คิดเป็นน้ำหนักกี่ขีด?<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<b>ตอบ</b> <span class="blank"><span class="ans-text">4</span></span> ขีด</p>
+        </div>
+
+        <div class="answer-key-box">
+            <b>เฉลยตอนที่ 2 (โยงเส้น):</b> 5 ขีด → 500 กรัม | 10 ขีด → 1,000 กรัม | 900 กรัม → 9 ขีด | 2 กิโลกรัม → 20 ขีด
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer() {
+            document.getElementById('worksheet').classList.toggle('show-ans');
+        }
+    </script>
+
+</body>
+</html>
