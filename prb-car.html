@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรแกรมคำนวณเบี้ย พ.ร.บ. รถยนต์ (พ.ศ.)</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f0f4f8;
+            color: #1e293b;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            padding: 28px;
+            box-sizing: border-box;
+        }
+        h1 { font-size: 22px; margin: 0 0 6px 0; color: #0f172a; text-align: center; }
+        .subtitle { font-size: 14px; color: #64748b; text-align: center; margin-bottom: 22px; }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 15px; }
+        .date-select-group { display: grid; grid-template-columns: 1fr 1.6fr 1.2fr; gap: 8px; }
+        select {
+            width: 100%;
+            padding: 10px 8px;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 15px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            background-color: #fff;
+            outline: none;
+            cursor: pointer;
+        }
+        select:focus { border-color: #2563eb; }
+        .action-bar { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+        .action-bar button {
+            flex: 1;
+            min-width: 75px;
+            padding: 8px 6px;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .btn-quick { background-color: #e2e8f0; color: #334155; }
+        .btn-quick:hover { background-color: #cbd5e1; }
+        .btn-clear { background-color: #fee2e2; color: #dc2626; }
+        .btn-clear:hover { background-color: #fecaca; }
+        .error-msg {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 16px;
+            display: none;
+        }
+        .result-box {
+            background-color: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 10px;
+        }
+        .row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 15px; }
+        .row.total {
+            border-top: 2px dashed #cbd5e1;
+            padding-top: 12px;
+            margin-top: 12px;
+            margin-bottom: 0;
+            font-size: 19px;
+            font-weight: 700;
+            color: #2563eb;
+        }
+        .badge {
+            background-color: #dbeafe;
+            color: #1d4ed8;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .note { font-size: 12px; color: #94a3b8; margin-top: 14px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🚗 คำนวณเบี้ย พ.ร.บ. รถยนต์</h1>
+    <div class="subtitle">อัตราปกติ 600 บาท/ปี (อากร 3 บาท + VAT 7% = 645.21 บาท)</div>
+
+    <div class="form-group">
+        <label>วันเริ่มต้นคุ้มครอง (วัน / เดือน / ปี พ.ศ.)</label>
+        <div class="date-select-group">
+            <select id="startDay" onchange="calculate()"></select>
+            <select id="startMonth" onchange="updateDaysDropdown('start'); calculate();"></select>
+            <select id="startYear" onchange="updateDaysDropdown('start'); calculate();"></select>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>วันสิ้นสุดคุ้มครอง (ขั้นต่ำ 1 วัน - สูงสุด 2 ปี)</label>
+        <div class="date-select-group">
+            <select id="endDay" onchange="calculate()"></select>
+            <select id="endMonth" onchange="updateDaysDropdown('end'); calculate();"></select>
+            <select id="endYear" onchange="updateDaysDropdown('end'); calculate();"></select>
+        </div>
+    </div>
+
+    <div class="action-bar">
+        <button type="button" class="btn-quick" onclick="setDuration(1)">+ 1 วัน</button>
+        <button type="button" class="btn-quick" onclick="setDuration(365)">+ 1 ปี</button>
+        <button type="button" class="btn-quick" onclick="setDuration(730)">+ 2 ปี</button>
+        <button type="button" class="btn-clear" onclick="clearForm()">🗑️ ล้างค่า</button>
+    </div>
+
+    <div class="error-msg" id="errorMsg"></div>
+
+    <div class="result-box">
+        <div class="row">
+            <span>ระยะเวลาคุ้มครอง:</span>
+            <span><span class="badge" id="daysDisplay">-</span></span>
+        </div>
+        <div class="row">
+            <span>เบี้ยประกันภัยสุทธิ:</span>
+            <span id="basePremium">0.00 บาท</span>
+        </div>
+        <div class="row">
+            <span>อากรแสตมป์ (0.4% ปัดขึ้น):</span>
+            <span id="stampDuty">0.00 บาท</span>
+        </div>
+        <div class="row">
+            <span>ภาษีมูลค่าเพิ่ม (VAT 7%):</span>
+            <span id="vatAmount">0.00 บาท</span>
+        </div>
+        <div class="row total">
+            <span>เบี้ยรวมที่ต้องชำระ:</span>
+            <span id="totalPremium">0.00 บาท</span>
+        </div>
+    </div>
+
+    <div class="note">
+        * หมายเหตุ: คิดเบี้ยสุทธิตามสัดส่วนรายวัน (ฐาน 365 วัน/ปี) อากรแสตมป์ 0.4% ปัดเศษขึ้นเป็นจำนวนเต็มบาท และ VAT 7%
+    </div>
+</div>
+<script>
+    const BASE_ANNUAL_RATE = 600;
+    const THAI_MONTHS = [
+        "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+        "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
+    ];
+
+    function populateDropdowns() {
+        const currentYearAD = new Date().getFullYear();
+        const startYearBE = currentYearAD + 543 - 2;
+        const endYearBE = currentYearAD + 543 + 5;
+
+        ['start', 'end'].forEach(prefix => {
+            const monthSelect = document.getElementById(`${prefix}Month`);
+            const yearSelect = document.getElementById(`${prefix}Year`);
+
+            monthSelect.innerHTML = '<option value="">-- เดือน --</option>';
+            THAI_MONTHS.forEach((m, index) => {
+                monthSelect.innerHTML += `<option value="${index}">${m}</option>`;
+            });
+
+            yearSelect.innerHTML = '<option value="">-- ปี พ.ศ. --</option>';
+            for (let y = startYearBE; y <= endYearBE; y++) {
+                yearSelect.innerHTML += `<option value="${y}">${y}</option>`;
+            }
+            updateDaysDropdown(prefix);
+        });
+    }
+
+    function updateDaysDropdown(prefix) {
+        const daySelect = document.getElementById(`${prefix}Day`);
+        const monthVal = document.getElementById(`${prefix}Month`).value;
+        const yearBEVal = document.getElementById(`${prefix}Year`).value;
+        const selectedDay = daySelect.value;
+
+        let maxDays = 31;
+        if (monthVal !== "" && yearBEVal !== "") {
+            const yearAD = parseInt(yearBEVal) - 543;
+            maxDays = new Date(yearAD, parseInt(monthVal) + 1, 0).getDate();
+        }
+
+        daySelect.innerHTML = '<option value="">-- วัน --</option>';
+        for (let d = 1; d <= maxDays; d++) {
+            daySelect.innerHTML += `<option value="${d}">${d}</option>`;
+        }
+        if (selectedDay && parseInt(selectedDay) <= maxDays) {
+            daySelect.value = selectedDay;
+        }
+    }
+
+    function setDropdownDate(prefix, dateObj) {
+        document.getElementById(`${prefix}Year`).value = dateObj.getFullYear() + 543;
+        document.getElementById(`${prefix}Month`).value = dateObj.getMonth();
+        updateDaysDropdown(prefix);
+        document.getElementById(`${prefix}Day`).value = dateObj.getDate();
+    }
+
+    function getDropdownDate(prefix) {
+        const d = document.getElementById(`${prefix}Day`).value;
+        const m = document.getElementById(`${prefix}Month`).value;
+        const yBE = document.getElementById(`${prefix}Year`).value;
+
+        if (d === "" || m === "" || yBE === "") return null;
+        const date = new Date(parseInt(yBE) - 543, parseInt(m), parseInt(d));
+        date.setHours(0, 0, 0, 0);
+        return date;
+    }
+
+    function setDuration(days) {
+        let start = getDropdownDate('start');
+        if (!start) {
+            start = new Date();
+            start.setHours(0, 0, 0, 0);
+            setDropdownDate('start', start);
+        }
+        const end = new Date(start);
+        end.setDate(end.getDate() + days);
+        setDropdownDate('end', end);
+        calculate();
+    }
+
+    function clearForm() {
+        ['start', 'end'].forEach(prefix => {
+            document.getElementById(`${prefix}Day`).value = "";
+            document.getElementById(`${prefix}Month`).value = "";
+            document.getElementById(`${prefix}Year`).value = "";
+            updateDaysDropdown(prefix);
+        });
+        document.getElementById('errorMsg').style.display = 'none';
+        resetResultDisplay();
+    }
+
+    function resetResultDisplay() {
+        document.getElementById('daysDisplay').textContent = '-';
+        document.getElementById('basePremium').textContent = '0.00 บาท';
+        document.getElementById('stampDuty').textContent = '0.00 บาท';
+        document.getElementById('vatAmount').textContent = '0.00 บาท';
+        document.getElementById('totalPremium').textContent = '0.00 บาท';
+    }
+
+    function calculate() {
+        const errorMsg = document.getElementById('errorMsg');
+        const start = getDropdownDate('start');
+        const end = getDropdownDate('end');
+
+        if (!start || !end) {
+            errorMsg.style.display = 'none';
+            resetResultDisplay();
+            return;
+        }
+
+        const diffDays = Math.round((end - start) / (1000 * 60 * 60 * 24));
+
+        if (diffDays < 1) {
+            errorMsg.style.display = 'block';
+            errorMsg.textContent = '⚠️ วันสิ้นสุดต้องมากกว่าวันเริ่มต้นอย่างน้อย 1 วัน';
+            resetResultDisplay();
+            return;
+        }
+
+        if (diffDays > 730) {
+            errorMsg.style.display = 'block';
+            errorMsg.textContent = `⚠️ ระยะเวลาคุ้มครองเกินกำหนด (${diffDays} วัน) กรุณาเลือกสูงสุดไม่เกิน 2 ปี (730 วัน)`;
+            resetResultDisplay();
+            return;
+        }
+
+        errorMsg.style.display = 'none';
+
+        let base = Math.round(((BASE_ANNUAL_RATE / 365) * diffDays) * 100) / 100;
+        const stamp = Math.ceil(base * 0.004);
+        const vat = Math.round((base + stamp) * 0.07 * 100) / 100;
+        const total = base + stamp + vat;
+
+        document.getElementById('daysDisplay').textContent = `${diffDays.toLocaleString()} วัน`;
+        document.getElementById('basePremium').textContent = `${base.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} บาท`;
+        document.getElementById('stampDuty').textContent = `${stamp.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} บาท`;
+        document.getElementById('vatAmount').textContent = `${vat.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} บาท`;
+        document.getElementById('totalPremium').textContent = `${total.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} บาท`;
+    }
+
+    populateDropdowns();
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    setDropdownDate('start', today);
+    setDuration(365);
+</script>
+
+</body>
+</html>
