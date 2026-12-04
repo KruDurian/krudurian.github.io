@@ -1,0 +1,720 @@
+<style>
+  .pkr-prb-calculator {
+    font-family: 'Prompt', 'Kanit', 'Sarabun', sans-serif;
+    max-width: 860px;
+    margin: 20px auto;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    padding: 25px;
+    color: #333;
+  }
+  .pkr-calc-header {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+  .pkr-calc-header h2 {
+    color: #0d47a1;
+    margin: 0 0 8px 0;
+    font-size: 24px;
+  }
+  .pkr-calc-header p {
+    color: #666;
+    margin: 0;
+    font-size: 15px;
+  }
+  .pkr-step-box {
+    border: 1px solid #e0e6ed;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background: #fafbfc;
+  }
+  .pkr-step-title {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a365d;
+    margin-bottom: 15px;
+  }
+  .pkr-step-num {
+    background: #ff6f00;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+  .pkr-car-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  .pkr-car-card {
+    border: 2px solid #d0d7de;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+  .pkr-car-card:hover {
+    border-color: #1976d2;
+  }
+  .pkr-car-card.active {
+    border-color: #0d47a1;
+    background: #f0f7ff;
+    box-shadow: 0 2px 8px rgba(13, 71, 161, 0.15);
+  }
+  .pkr-car-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+  }
+  .pkr-car-icon {
+    width: 90px;
+    height: 45px;
+    margin: 0 auto 10px auto;
+    display: block;
+  }
+  .pkr-car-name {
+    font-weight: 700;
+    font-size: 16px;
+    color: #1a365d;
+    margin-bottom: 4px;
+  }
+  .pkr-car-desc {
+    font-size: 13px;
+    color: #666;
+  }
+  .pkr-guide-layout {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 20px;
+    align-items: center;
+  }
+  @media (max-width: 720px) {
+    .pkr-car-grid, .pkr-guide-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+  .pkr-input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+  }
+  /* Dropdown วันที่แบบไทย (วัน / เดือน / ปี พ.ศ.) */
+  .pkr-thai-date-row {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr 1fr;
+    gap: 8px;
+  }
+  .pkr-select-input {
+    width: 100%;
+    padding: 11px 8px;
+    font-size: 15px;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    background: #ffffff;
+    color: #1e293b;
+    cursor: pointer;
+  }
+  .pkr-select-input:focus {
+    outline: none;
+    border-color: #0d47a1;
+  }
+  .pkr-helper-text {
+    font-size: 13px;
+    color: #555;
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* --- จำลองตารางกรมธรรม์ พ.ร.บ. แบบ THE SCHEDULE --- */
+  .pkr-schedule-doc {
+    background: #ffffff;
+    border: 1.5px solid #000000;
+    font-family: 'Sarabun', 'Tahoma', sans-serif;
+    font-size: 10.5px;
+    color: #000000;
+    line-height: 1.35;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .pkr-sch-header {
+    text-align: center;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 5px 4px;
+    border-bottom: 1.5px solid #000000;
+    background: #ffffff;
+  }
+  .pkr-sch-row {
+    border-bottom: 1px solid #000000;
+    padding: 4px 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .pkr-sch-row:last-child {
+    border-bottom: none;
+  }
+  .pkr-sch-en {
+    font-size: 9px;
+    color: #444444;
+    display: block;
+  }
+  .pkr-sch-period-grid {
+    display: grid;
+    grid-template-columns: 78px 1fr 1.2fr 72px;
+    gap: 4px;
+    width: 100%;
+    align-items: center;
+  }
+  .pkr-sch-vehicle-header {
+    display: grid;
+    grid-template-columns: 35px 1fr 1fr 1fr;
+    border-top: 1px solid #000000;
+    background: #f8fafc;
+    text-align: center;
+    font-size: 9.5px;
+    font-weight: 600;
+  }
+  .pkr-sch-vehicle-header div {
+    padding: 3px 2px;
+    border-right: 1px solid #000000;
+  }
+  .pkr-sch-vehicle-header div:last-child {
+    border-right: none;
+  }
+
+  .pkr-focus-ring {
+    display: inline-block;
+    border: 2px solid #dc2626;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-weight: 700;
+    padding: 2px 5px;
+    border-radius: 4px;
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.15);
+    font-size: 11px;
+  }
+  .pkr-pointer-badge {
+    display: inline-block;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-top: 2px;
+  }
+
+  /* --- จำลองป้ายแสดงการเสียภาษี (กรอบน้ำเงิน พื้นชมพู เหมือนป้ายจริงในรูป) --- */
+  .pkr-real-tax-wrapper {
+    display: flex;
+    justify-content: center;
+  }
+  .pkr-dlt-sticker {
+    width: 245px;
+    border: 7px solid #1565c0;
+    background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 50%, #f5d0fe 100%);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    position: relative;
+    font-family: 'Sarabun', 'Prompt', sans-serif;
+  }
+  .pkr-dlt-top-banner {
+    background: #1565c0;
+    color: #ffffff;
+    text-align: center;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    padding-bottom: 4px;
+    line-height: 1.1;
+  }
+  .pkr-dlt-bottom-banner {
+    background: #1565c0;
+    color: #ffffff;
+    text-align: center;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding-top: 4px;
+    line-height: 1.1;
+  }
+  .pkr-dlt-inner {
+    padding: 8px 10px;
+    border: 1px solid rgba(190, 24, 93, 0.25);
+    margin: 2px;
+    background: rgba(255, 255, 255, 0.45);
+  }
+  .pkr-dlt-prov {
+    font-size: 9.5px;
+    color: #831843;
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .pkr-dlt-expiry-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 2.5px solid #dc2626;
+    border-radius: 6px;
+    padding: 4px 8px;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+  }
+  .pkr-dlt-day-month {
+    text-align: left;
+  }
+  .pkr-dlt-day-month small {
+    display: block;
+    font-size: 9.5px;
+    color: #475569;
+    font-weight: 700;
+  }
+  .pkr-dlt-day-month strong {
+    font-size: 16px;
+    color: #b91c1c;
+    font-weight: 800;
+  }
+  .pkr-dlt-year-num {
+    font-size: 32px;
+    font-weight: 900;
+    color: #111827;
+    line-height: 1;
+    letter-spacing: -0.5px;
+  }
+  .pkr-dlt-car-info {
+    margin-top: 6px;
+    font-size: 9.5px;
+    color: #334155;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .pkr-calc-btn {
+    width: 100%;
+    background: #ff6f00;
+    color: #fff;
+    border: none;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s;
+  }
+  .pkr-calc-btn:hover {
+    background: #e65100;
+  }
+  .pkr-result-box {
+    display: none;
+    margin-top: 25px;
+    border-top: 2px solid #e2e8f0;
+    padding-top: 20px;
+  }
+  .pkr-alert {
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .pkr-alert-success {
+    background: #e8f5e9;
+    border-left: 5px solid #2e7d32;
+    color: #1b5e20;
+  }
+  .pkr-alert-warning {
+    background: #fff8e1;
+    border-left: 5px solid #ffa000;
+    color: #e65100;
+  }
+  .pkr-alert-danger {
+    background: #ffebee;
+    border-left: 5px solid #d32f2f;
+    color: #b71c1c;
+  }
+  .pkr-summary-card {
+    background: #f0f7ff;
+    border: 1px solid #bae0ff;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+  }
+  .pkr-summary-card-extra {
+    background: #fff8e1;
+    border-color: #ffe082;
+  }
+  .pkr-summary-title {
+    font-weight: 700;
+    color: #0d47a1;
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+  .pkr-summary-title-extra {
+    font-weight: 700;
+    color: #e65100;
+    margin-bottom: 6px;
+  }
+  .pkr-price-row {
+    margin-top: 10px;
+  }
+  .pkr-price-tag {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ff6f00;
+  }
+  .pkr-extra-note {
+    font-size: 13px;
+    color: #666;
+    margin-top: 4px;
+  }
+</style>
+<div class="pkr-prb-calculator">
+  <div class="pkr-calc-header">
+    <h2>คำนวณเบี้ย พ.ร.บ. รถยนต์ออนไลน์</h2>
+    <p>กรอกข้อมูล 3 ขั้นตอนง่ายๆ ระบบช่วยเช็กวันคุ้มครองให้ตรงกับป้ายภาษี ป้องกันการซื้อผิดวัน</p>
+  </div>
+
+  <!-- ขั้นตอนที่ 1: เลือกรถ -->
+  <div class="pkr-step-box">
+    <div class="pkr-step-title">
+      <span class="pkr-step-num">1</span> เลือกประเภทรถยนต์ของคุณ
+    </div>
+    <div class="pkr-car-grid">
+      <label class="pkr-car-card active" onclick="selectCarType('sedan', this)">
+        <input type="radio" name="carType" value="sedan" checked>
+        <svg class="pkr-car-icon" viewBox="0 0 120 60" fill="none">
+          <path d="M15 38H105V30C105 27 101 24 92 23L78 13C74 10 68 9 60 9H38C30 9 24 12 20 18L13 26C11 28 10 31 10 34V38H15Z" fill="#1976D2"/>
+          <path d="M36 13H62L73 22H26L36 13Z" fill="#BBDEFB"/>
+          <circle cx="30" cy="40" r="9" fill="#1E293B"/>
+          <circle cx="30" cy="40" r="4" fill="#CBD5E1"/>
+          <circle cx="90" cy="40" r="9" fill="#1E293B"/>
+          <circle cx="90" cy="40" r="4" fill="#CBD5E1"/>
+        </svg>
+        <div class="pkr-car-name">รถเก๋ง / SUV / กระบะ 4 ประตู</div>
+        <div class="pkr-car-desc">รถยนต์นั่งส่วนบุคคลไม่เกิน 7 ที่นั่ง (รหัส 1.10)</div>
+      </label>
+
+      <label class="pkr-car-card" onclick="selectCarType('pickup', this)">
+        <input type="radio" name="carType" value="pickup">
+        <svg class="pkr-car-icon" viewBox="0 0 120 60" fill="none">
+          <path d="M10 38H110V26H68V15C68 12 65 10 61 10H36C30 10 25 13 21 19L14 26C11 28 10 31 10 34V38Z" fill="#0D47A1"/>
+          <path d="M35 14H60V24H25L35 14Z" fill="#BBDEFB"/>
+          <rect x="70" y="23" width="38" height="3" fill="#94A3B8"/>
+          <circle cx="30" cy="40" r="9" fill="#1E293B"/>
+          <circle cx="30" cy="40" r="4" fill="#CBD5E1"/>
+          <circle cx="90" cy="40" r="9" fill="#1E293B"/>
+          <circle cx="90" cy="40" r="4" fill="#CBD5E1"/>
+        </svg>
+        <div class="pkr-car-name">รถกระบะ 2 ประตู (มีแค็บ/ไม่มีแค็บ)</div>
+        <div class="pkr-car-desc">รถยนต์บรรทุกส่วนบุคคล ไม่เกิน 3 ตัน (รหัส 1.40)</div>
+      </label>
+    </div>
+  </div>
+
+  <!-- ขั้นตอนที่ 2: ใส่วันสิ้นสุด พ.ร.บ. เดิม -->
+  <div class="pkr-step-box">
+    <div class="pkr-step-title">
+      <span class="pkr-step-num">2</span> ใส่วันสิ้นสุด พ.ร.บ. ฉบับเดิม (รูปแบบ พ.ศ.)
+    </div>
+    <div class="pkr-guide-layout">
+      <div class="pkr-input-group">
+        <label>เลือก "วัน / เดือน / ปี พ.ศ." ที่สิ้นสุดจากตาราง พ.ร.บ. เดิม:</label>
+        <div class="pkr-thai-date-row">
+          <select id="prbDay" class="pkr-select-input"></select>
+          <select id="prbMonth" class="pkr-select-input"></select>
+          <select id="prbYear" class="pkr-select-input"></select>
+        </div>
+        <div class="pkr-helper-text">
+          💡 <strong>คำแนะนำ:</strong> หยิบกรมธรรม์ พ.ร.บ. ฉบับเดิมมาดู ช่องรายการที่ 2 <strong>"ถึงวันที่"</strong> ระบบจะใช้วันนี้เป็น <strong>วันเริ่มต้น พ.ร.บ. ฉบับใหม่</strong> ให้อัตโนมัติ (คุ้มครองต่อเนื่อง 16.30 น.)
+        </div>
+      </div>
+
+      <!-- ตารางกรมธรรม์แบบ THE SCHEDULE -->
+      <div class="pkr-schedule-doc">
+        <div class="pkr-sch-header">
+          ตารางกรมธรรม์ประกันภัยคุ้มครองผู้ประสบภัยจากรถ<br>
+          <span style="font-size: 10px;">THE SCHEDULE</span>
+        </div>
+        <div class="pkr-sch-row">
+          <div>รหัสบริษัท : XXX<span class="pkr-sch-en">Co. Code :</span></div>
+          <div>กรมธรรม์ประกันภัยเลขที่ 12345-67890-XXXX<span class="pkr-sch-en">Policy No.</span></div>
+        </div>
+        <div class="pkr-sch-row">
+          <div>รายการ 1. ผู้เอาประกันภัย : ชื่อ นายตัวอย่าง ประกันรถ<span class="pkr-sch-en">Item 1. The Insured &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Name :</span></div>
+          <div style="text-align: right;">อาณาเขตที่คุ้มครอง<span class="pkr-sch-en">Territorial Limit</span></div>
+        </div>
+        <div class="pkr-sch-row" style="background: #fffbeb;">
+          <div class="pkr-sch-period-grid">
+            <div>
+              รายการ 2.<br>ระยะเวลาประกันภัย :
+              <span class="pkr-sch-en">Item 2. Period of Insurance :</span>
+            </div>
+            <div>
+              เริ่มต้นวันที่<br>20 ก.ย. 2568
+              <span class="pkr-sch-en">From</span>
+            </div>
+            <div>
+              ถึงวันที่ <span class="pkr-pointer-badge">ดูช่องนี้</span><br>
+              <span class="pkr-focus-ring">20 ก.ย. 2569</span>
+              <span class="pkr-sch-en">To</span>
+            </div>
+            <div style="text-align: right;">
+              เวลา 16.30 น.
+              <span class="pkr-sch-en">at 16.30 hours</span>
+            </div>
+          </div>
+        </div>
+        <div class="pkr-sch-row" style="border-bottom: none; padding-bottom: 2px;">
+          <div>รายการ 3. รถที่เอาประกันภัย :<span class="pkr-sch-en">Item 3. Particulars of Motor Vehicle :</span></div>
+        </div>
+        <div class="pkr-sch-vehicle-header">
+          <div>รหัส<span class="pkr-sch-en">Code</span></div>
+          <div>ชื่อรถ<span class="pkr-sch-en">Motor Vehicle Model</span></div>
+          <div>เลขทะเบียน<span class="pkr-sch-en">Licence No.</span></div>
+          <div>เลขตัวถัง<span class="pkr-sch-en">Chassis No.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ขั้นตอนที่ 3: ใส่วันสิ้นสุดภาษี -->
+  <div class="pkr-step-box">
+    <div class="pkr-step-title">
+      <span class="pkr-step-num">3</span> ใส่วันสิ้นสุดภาษี (ป้ายวงกลมหน้ารถ รูปแบบ พ.ศ.)
+    </div>
+    <div class="pkr-guide-layout">
+      <div class="pkr-input-group">
+        <label>เลือก "วัน / เดือน / ปี พ.ศ." วันสิ้นอายุจากป้ายหน้ารถ:</label>
+        <div class="pkr-thai-date-row">
+          <select id="taxDay" class="pkr-select-input"></select>
+          <select id="taxMonth" class="pkr-select-input"></select>
+          <select id="taxYear" class="pkr-select-input"></select>
+        </div>
+        <div class="pkr-helper-text">
+          💡 <strong>คำแนะนำ:</strong> ดูตัวเลขในกรอบสีแดงตรงกลางป้ายเสียบภาษีหน้ารถ เพื่อตรวจสอบว่า พ.ร.บ. ฉบับใหม่มีอายุเพียงพอสำหรับใช้ยื่นต่อภาษีหรือไม่
+        </div>
+      </div>
+
+      <!-- ป้ายเสียภาษีกรอบน้ำเงิน พื้นชมพู เหมือนป้ายจริงในรูป -->
+      <div class="pkr-real-tax-wrapper">
+        <div class="pkr-dlt-sticker">
+          <div class="pkr-dlt-top-banner">กรมการขนส่งทางบก</div>
+          <div class="pkr-dlt-inner">
+            <div class="pkr-dlt-prov">
+              <span>กรุงเทพมหานคร</span>
+              <span class="pkr-pointer-badge" style="margin-top:0;">ดูช่องนี้</span>
+            </div>
+            <div class="pkr-dlt-expiry-box">
+              <div class="pkr-dlt-day-month">
+                <small>วันสิ้นอายุ</small>
+                <strong>20 ก.ย.</strong>
+              </div>
+              <div class="pkr-dlt-year-num">2569</div>
+            </div>
+            <div class="pkr-dlt-car-info">
+              ยี่ห้อรถ ตัวอย่างรถยนต์<br>
+              เลขตัวรถ XXXXXXXXXXXXX
+            </div>
+          </div>
+          <div class="pkr-dlt-bottom-banner">กระทรวงคมนาคม</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="pkr-calc-btn" onclick="calculatePrb()">คำนวณเบี้ย พ.ร.บ. และตรวจสอบวันคุ้มครอง</button>
+
+  <div id="resultBox" class="pkr-result-box"></div>
+</div>
+<script>
+  let selectedCar = 'sedan';
+
+  // สร้าง Dropdown วันที่ / เดือน / ปี พ.ศ. อัตโนมัติเมื่อโหลดหน้าเว็บ
+  (function initThaiDateDropdowns() {
+    const monthsTH = [
+      "มกราคม (ม.ค.)", "กุมภาพันธ์ (ก.พ.)", "มีนาคม (มี.ค.)", "เมษายน (เม.ย.)",
+      "พฤษภาคม (พ.ค.)", "มิถุนายน (มิ.ย.)", "กรกฎาคม (ก.ค.)", "สิงหาคม (ส.ค.)",
+      "กันยายน (ก.ย.)", "ตุลาคม (ต.ค.)", "พฤศจิกายน (พ.ย.)", "ธันวาคม (ธ.ค.)"
+    ];
+
+    const currentYearBE = new Date().getFullYear() + 543;
+    const yearsBE = [];
+    for (let y = currentYearBE - 1; y <= currentYearBE + 4; y++) {
+      yearsBE.push(y);
+    }
+
+    const sets = [
+      { d: 'prbDay', m: 'prbMonth', y: 'prbYear' },
+      { d: 'taxDay', m: 'taxMonth', y: 'taxYear' }
+    ];
+
+    sets.forEach(set => {
+      const dayEl = document.getElementById(set.d);
+      const monthEl = document.getElementById(set.m);
+      const yearEl = document.getElementById(set.y);
+
+      dayEl.innerHTML = '<option value="">วันที่</option>';
+      for (let d = 1; d <= 31; d++) {
+        dayEl.innerHTML += `<option value="${d}">${d}</option>`;
+      }
+
+      monthEl.innerHTML = '<option value="">เดือน</option>';
+      monthsTH.forEach((mName, idx) => {
+        monthEl.innerHTML += `<option value="${idx}">${mName}</option>`;
+      });
+
+      yearEl.innerHTML = '<option value="">ปี พ.ศ.</option>';
+      yearsBE.forEach(yr => {
+        const selectedAttr = (yr === currentYearBE) ? 'selected' : '';
+        yearEl.innerHTML += `<option value="${yr}" ${selectedAttr}>พ.ศ. ${yr}</option>`;
+      });
+    });
+  })();
+
+  function selectCarType(type, element) {
+    selectedCar = type;
+    document.querySelectorAll('.pkr-car-card').forEach(card => card.classList.remove('active'));
+    element.classList.add('active');
+  }
+
+  function formatDateThai(dateObj) {
+    const months = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+    return `${dateObj.getDate()} ${months[dateObj.getMonth()]} ${dateObj.getFullYear() + 543}`;
+  }
+
+  function buildDateFromThaiInputs(dayId, monthId, yearId) {
+    const d = parseInt(document.getElementById(dayId).value, 10);
+    const m = document.getElementById(monthId).value;
+    const yBE = parseInt(document.getElementById(yearId).value, 10);
+
+    if (!d || m === "" || !yBE) return null;
+
+    const yCE = yBE - 543;
+    const dateObj = new Date(yCE, parseInt(m, 10), d);
+    dateObj.setHours(0, 0, 0, 0);
+
+    if (dateObj.getDate() !== d || dateObj.getMonth() !== parseInt(m, 10)) {
+      return "INVALID_DATE";
+    }
+    return dateObj;
+  }
+
+  function calculatePrb() {
+    const oldPrbDate = buildDateFromThaiInputs('prbDay', 'prbMonth', 'prbYear');
+    const taxEndDate = buildDateFromThaiInputs('taxDay', 'taxMonth', 'taxYear');
+    const resultBox = document.getElementById('resultBox');
+
+    if (!oldPrbDate || !taxEndDate) {
+      alert("กรุณาเลือก 'วัน / เดือน / ปี พ.ศ.' ทั้งช่องวันสิ้นสุด พ.ร.บ. เดิม และวันสิ้นสุดภาษี ให้ครบถ้วนครับ");
+      return;
+    }
+
+    if (oldPrbDate === "INVALID_DATE" || taxEndDate === "INVALID_DATE") {
+      alert("วันที่ที่คุณเลือกไม่มีในปฏิทิน กรุณาตรวจสอบอีกครั้งครับ");
+      return;
+    }
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    // 1. กำหนดวันเริ่มต้น พ.ร.บ. ฉบับใหม่
+    let newStartDate = new Date(oldPrbDate);
+    let startNote = "";
+
+    if (oldPrbDate < today) {
+      newStartDate = new Date(today);
+      startNote = `<div class="pkr-alert pkr-alert-warning">
+        ⚠️ <strong>พ.ร.บ. ฉบับเดิมของคุณหมดอายุไปแล้ว</strong> (ตั้งแต่ ${formatDateThai(oldPrbDate)})<br>
+        ระบบจึงปรับ <strong>วันเริ่มต้นคุ้มครองฉบับใหม่เป็นวันนี้ (${formatDateThai(newStartDate)})</strong> ให้โดยอัตโนมัติ เพื่อให้มีผลคุ้มครองทันที
+      </div>`;
+    } else {
+      startNote = `<div class="pkr-alert pkr-alert-success">
+        ✅ <strong>ตั้งค่าวันเริ่มต้นคุ้มครองตรงกับวันสิ้นสุดฉบับเดิม (${formatDateThai(newStartDate)})</strong><br>
+        ความคุ้มครองจะเริ่มต่อจากฉบับเดิมทันทีเวลา 16.30 น. ไม่เกิดช่องว่างความคุ้มครองและไม่เสียวันฟรี
+      </div>`;
+    }
+
+    // 2. กำหนดวันสิ้นสุด พ.ร.บ. ฉบับใหม่ = วันสิ้นสุดภาษีที่กรอก + 1 ปี
+    let newEndDate = new Date(taxEndDate);
+    newEndDate.setFullYear(newEndDate.getFullYear() + 1);
+
+    // หากวันสิ้นสุดภาษี + 1 ปี ดันน้อยกว่าหรือเท่ากับวันเริ่มต้น พ.ร.บ. ใหม่ ให้บวกเพิ่มอีก 1 ปีจนกว่าจะครอบคลุม
+    while (newEndDate <= newStartDate) {
+      newEndDate.setFullYear(newEndDate.getFullYear() + 1);
+    }
+
+    // 3. คำนวณจำนวนวันคุ้มครองทั้งหมด และคำนวณเบี้ยประกันตามสูตร คปภ.
+    const totalDays = Math.round((newEndDate - newStartDate) / (1000 * 60 * 60 * 24));
+    const oneYearDate = new Date(newStartDate);
+    oneYearDate.setFullYear(oneYearDate.getFullYear() + 1);
+    const daysInOneYear = Math.round((oneYearDate - newStartDate) / (1000 * 60 * 60 * 24));
+
+    const baseNetPremium = selectedCar === 'sedan' ? 600 : 900;
+    const standardTotal = selectedCar === 'sedan' ? 645.21 : 967.28;
+
+    let finalTotal = 0;
+    let periodLabel = "";
+    let taxNote = "";
+
+    if (totalDays === daysInOneYear) {
+      // กรณีคุ้มครอง 1 ปีเต็มพอดี
+      finalTotal = standardTotal;
+      periodLabel = `1 ปีเต็ม (${totalDays} วัน)`;
+      taxNote = `<div class="pkr-alert pkr-alert-success">
+        ✅ <strong>ระบบกำหนดวันหมดอายุ พ.ร.บ. เป็นวันที่ ${formatDateThai(newEndDate)}</strong><br>
+        โดยใช้ข้อมูลวันสิ้นสุดภาษีปัจจุบันที่กรอกมา (${formatDateThai(taxEndDate)}) บวกเพิ่มอีก 1 ปี ซึ่งตรงกับรอบ 1 ปีเต็มพอดี สามารถนำไปยื่นต่อภาษีประจำปีได้ทันที
+      </div>`;
+    } else {
+      // กรณีวันไม่เต็มปี (น้อยกว่า 1 ปี หรือ มากกว่า 1 ปี)
+      const extraDays = totalDays - daysInOneYear;
+      const proRataNet = baseNetPremium + ((baseNetPremium * extraDays) / 365);
+      const stamp = Math.ceil(proRataNet * 0.004);
+      const vat = (proRataNet + stamp) * 0.07;
+      finalTotal = proRataNet + stamp + vat;
+
+      if (extraDays > 0) {
+        periodLabel = `1 ปี + ${extraDays} วัน (รวม ${totalDays} วัน)`;
+      } else {
+        periodLabel = `${totalDays} วัน`;
+      }
+
+      taxNote = `<div class="pkr-alert pkr-alert-warning">
+        💡 <strong>ระบบกำหนดวันหมดอายุ พ.ร.บ. เป็นวันที่ ${formatDateThai(newEndDate)}</strong><br>
+        โดยใช้ข้อมูลวันสิ้นสุดภาษีปัจจุบันที่กรอกมา (${formatDateThai(taxEndDate)}) บวกเพิ่มอีก 1 ปี จึงได้ผลออกมาเป็นวันสิ้นอายุภาษีรถในปีถัดไป ตามหลักเกณฑ์กำหนดให้ <strong>วันหมดอายุ พ.ร.บ. ต้องครอบคลุมอย่างน้อยถึงวันสิ้นอายุภาษีรถในปีถัดไป หากนำไปต่อภาษี</strong> ระบบจึงคำนวณเบี้ยตามจำนวนวันคุ้มครองจริง (${periodLabel})
+      </div>`;
+    }
+
+    resultBox.style.display = 'block';
+    resultBox.innerHTML = `
+      ${startNote}
+      ${taxNote}
+      <div class="pkr-summary-card">
+        <div class="pkr-summary-title">📋 สรุปความคุ้มครอง พ.ร.บ. (ครอบคลุมถึงวันสิ้นอายุภาษีปีถัดไป)</div>
+        <div>ประเภทรถ: <strong>${selectedCar === 'sedan' ? 'รถเก๋ง / SUV / กระบะ 4 ประตู' : 'รถกระบะ 2 ประตู'}</strong></div>
+        <div>ระยะเวลาคุ้มครอง: <strong>${formatDateThai(newStartDate)}</strong> ถึง <strong>${formatDateThai(newEndDate)}</strong> (เวลา 16.30 น.)</div>
+        <div>จำนวนวันคุ้มครอง: <strong>${periodLabel}</strong></div>
+        <div class="pkr-price-row">เบี้ย พ.ร.บ. สุทธิรวมภาษีและอากร: <span class="pkr-price-tag">${finalTotal.toFixed(2)} บาท</span></div>
+      </div>
+    `;
+  }
+</script>
+
+
+
