@@ -1,0 +1,317 @@
+<div class="kd-game-wrapper">
+    <style>
+        .kd-game-wrapper {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #fefcbf;
+            color: #2d3748;
+            padding: 20px;
+            border-radius: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 5px solid #ecc94b;
+            max-width: 100%;
+            margin: 15px auto;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        .kd-game-wrapper h2 { color: #b7791f; font-size: 22px; margin: 0 0 5px 0; font-weight: bold; }
+        .kd-game-wrapper .subtitle { color: #718096; margin: 0 0 15px 0; font-size: 14px; }
+        .kd-game-wrapper .instruction { font-weight: bold; color: #4a5568; font-size: 15px; margin-bottom: 20px; }
+        
+        .kd-items-pool {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px dashed #cbd5e0;
+            min-height: 80px;
+            margin-bottom: 25px;
+            box-sizing: border-box;
+        }
+        
+        .kd-item {
+            background: #ffffff;
+            border: 2px solid #4a5568;
+            border-radius: 12px;
+            padding: 8px 14px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: grab;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            touch-action: none;
+            display: inline-block;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 10;
+        }
+        .kd-item:active { cursor: grabbing; }
+
+        .kd-boxes-container {
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
+            margin-bottom: 25px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .kd-target-box {
+            flex: 1;
+            border-radius: 20px;
+            padding: 15px;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: all 0.2s;
+            box-sizing: border-box;
+            background: #ffffff;
+        }
+        #box-external { background-color: #ebf8ff; border: 4px solid #4299e1; }
+        #box-internal { background-color: #feebc8; border: 4px solid #ed8936; }
+        
+        .kd-box-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0 0 5px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed rgba(0,0,0,0.1);
+            pointer-events: none; /* ป้องกันการแย่งตำแหน่ง Touch บนมือถือ */
+        }
+        #box-external .kd-box-title { color: #2b6cb0; }
+        #box-internal .kd-box-title { color: #dd6b20; }
+
+        .kd-action-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .kd-btn {
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background 0.2s;
+        }
+        .kd-btn-check { background: #48bb78; color: white; }
+        .kd-btn-check:hover { background: #38a169; }
+        .kd-btn-reset { background: #a0aec0; color: white; }
+        .kd-btn-reset:hover { background: #718096; }
+        
+        #kd-result { margin-top: 15px; font-size: 20px; font-weight: bold; display: none; }
+        .kd-correct-item { border-color: #48bb78 !important; background-color: #f0fff4 !important; color: #2f855a; }
+        .kd-wrong-item { border-color: #e53e3e !important; background-color: #fff5f5 !important; color: #9b2c2c; }
+
+        .kd-seo-section {
+            text-align: left;
+            max-width: 100%;
+            margin: 30px auto 10px auto;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 15px;
+            font-size: 15px;
+            line-height: 1.7;
+            border-left: 5px solid #ecc94b;
+            box-sizing: border-box;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .kd-seo-title { font-weight: bold; color: #b7791f; font-size: 17px; margin: 0 0 10px 0; }
+        .kd-seo-section p { margin: 0 0 12px 0; }
+        .kd-seo-list { padding-left: 20px; margin: 0 0 15px 0; }
+        .kd-seo-list li { margin-bottom: 6px; }
+
+        @media (max-width: 600px) {
+            .kd-boxes-container { flex-direction: column; }
+            .kd-target-box { min-height: 180px; }
+            .kd-action-btns { flex-direction: column; gap: 10px; }
+            .kd-btn { width: 100%; }
+        }
+    </style>
+
+    <h2>🎮 เกมแยกประเภทอวัยวะภายนอกและภายใน</h2>
+    <p class="subtitle">สื่อการเรียนรู้ออนไลน์โดย KruDurian </p>
+    <p class="instruction">คำชี้แจง: ให้นักเรียนใช้นิ้วลากชื่ออวัยวะด้านบน ไปใส่ในกล่องให้ถูกต้องตรงตามประเภทนะคะ</p>
+
+    <div class="kd-items-pool" id="items-pool">
+        <div class="kd-item" draggable="true" data-type="external" id="i1">👁️ ตา</div>
+        <div class="kd-item" draggable="true" data-type="external" id="i2">👂 หู</div>
+        <div class="kd-item" draggable="true" data-type="external" id="i3">👃 จมูก</div>
+        <div class="kd-item" draggable="true" data-type="external" id="i4">👄 ปาก</div>
+        <div class="kd-item" draggable="true" data-type="external" id="i5">🤚 มือ</div>
+        <div class="kd-item" draggable="true" data-type="external" id="i6">👣 เท้า</div>
+        <div class="kd-item" draggable="true" data-type="external" id="i13">🖐️ ผิวหนัง</div>
+        <div class="kd-item" draggable="true" data-type="internal" id="i7">🧠 สมอง</div>
+        <div class="kd-item" draggable="true" data-type="internal" id="i8">❤️ หัวใจ</div>
+        <div class="kd-item" draggable="true" data-type="internal" id="i9">🫁 ปอด</div>
+        <div class="kd-item" draggable="true" data-type="internal" id="i10">🥣 กระเพาะอาหาร</div>
+        <div class="kd-item" draggable="true" data-type="internal" id="i11">🪱 ลำไส้</div>
+        <div class="kd-item" draggable="true" data-type="internal" id="i12">🦴 กระดูก</div>
+    </div>
+
+    <div class="kd-boxes-container">
+        <div class="kd-target-box" id="box-external" data-box="external">
+            <h3 class="kd-box-title">📦 อวัยวะภายนอก</h3>
+        </div>
+        <div class="kd-target-box" id="box-internal" data-box="internal">
+            <h3 class="kd-box-title">📦 อวัยวะภายใน</h3>
+        </div>
+    </div>
+
+    <div class="kd-action-btns">
+        <button class="kd-btn kd-btn-check" onclick="checkGame()">ตรวจคำตอบ 🚀</button>
+        <button class="kd-btn kd-btn-reset" onclick="resetGame()">เริ่มใหม่ 🔄</button>
+    </div>
+    <div id="kd-result"></div>
+
+    <div class="kd-seo-section">
+        <h4 class="kd-seo-title">📋 สรุปความรู้เรื่อง: ตัวเรา อวัยวะภายนอกและอวัยวะภายใน</h4>
+        <p>แจกฟรี! <strong>ใบงานวิทยาศาสตร์ ป.1</strong> เรื่องอวัยวะภายนอกและอวัยวะภายในร่างกาย (Interactive Worksheet) สื่อการสอนวิทยาศาสตร์ชั้นประถมศึกษาปีที่ 1 ตามหลักสูตรแกนกลาง สพฐ. เรียนรู้เรื่อง "ตัวเรา" ผ่านเกมออนไลน์ลากวางแสนสนุก</p>
+        <p><strong>📌 อวัยวะภายนอกที่ควรรู้:</strong> ตา (มองดู), หู (ฟังเสียง), จมูก (หายใจและดมกลิ่น), ปาก (พูดและกินอาหาร), มือและแขน (หยิบจับสิ่งของ), ขาและเท้า (เคลื่อนที่และรับน้ำหนัก) และผิวหนัง (ปกคลุมร่างกายและรับความรู้สึก)</p>
+        <p><strong>📌 อวัยวะภายในที่ต้องจำ:</strong></p>
+        <ul class="kd-seo-list">
+            <li><strong>สมอง:</strong> อยู่ในกะโหลกศีรษะ ทำหน้าที่ควบคุมการทำงานและความคิด</li>
+            <li><strong>หัวใจ:</strong> อยู่บริเวณอกด้านซ้าย ทำหน้าที่สูบฉีดเลือดไปเลี้ยงร่างกาย</li>
+            <li><strong>ปอด:</strong> มีสองข้างในทรวงอก ทำหน้าที่หายใจแลกเปลี่ยนแก๊ส</li>
+            <li><strong>กระเพาะอาหาร:</strong> อยู่ในช่องท้อง ทำหน้าที่ย่อยอาหารที่กินเข้าไป</li>
+            <li><strong>ลำไส้:</strong> ทำหน้าที่ย่อยและดูดซึมสารอาหาร รวมถึงขับถ่ายของเสีย</li>
+            <li><strong>กระดูก:</strong> เป็นโครงสร้างช่วยให้ร่างกายคงรูปและเคลื่อนไหวได้</li>
+        </ul>
+        <p style="margin-bottom: 0; font-weight: bold; color: #2b6cb0;">✨ คุณครูทุเรียนชวนเด็กๆ มาร่วมสนุกกับ "เกมแยกประเภทอวัยวะ ป.1" ด้านบนนี้กันเลยค่ะ ทำเสร็จแล้วกดตรวจคะแนนได้ทีหลังเลยนะคะ!</p>
+    </div>
+</div>
+<script>
+    let draggedItem = null;
+    const totalItems = 13;
+
+    function shuffleItems() {
+        const pool = document.getElementById('items-pool');
+        for (let i = pool.children.length; i >= 0; i--) {
+            pool.appendChild(pool.children[Math.random() * i | 0]);
+        }
+    }
+
+    function initDragAndDrop() {
+        // --- รองรับ Desktop (เมาส์) ---
+        document.querySelectorAll('.kd-item').forEach(item => {
+            item.addEventListener('dragstart', function() {
+                draggedItem = this;
+                setTimeout(() => this.style.display = 'none', 0);
+            });
+            item.addEventListener('dragend', function() {
+                setTimeout(() => this.style.display = 'inline-block', 0);
+                draggedItem = null;
+            });
+            
+            // --- แก้ไขระบบ Touch มือถือแบบใหม่ 100% ---
+            item.addEventListener('touchstart', handleTouchStart, { passive: false });
+            item.addEventListener('touchmove', handleTouchMove, { passive: false });
+            item.addEventListener('touchend', handleTouchEnd, { passive: false });
+        });
+
+        document.querySelectorAll('.kd-target-box, .kd-items-pool').forEach(zone => {
+            zone.addEventListener('dragover', e => e.preventDefault());
+            zone.addEventListener('drop', function(e) {
+                e.preventDefault();
+                if (draggedItem) this.appendChild(draggedItem);
+            });
+        });
+    }
+
+    // ตัวแปรเก็บพิกัดเริ่มต้นสำหรับคำนวณตำแหน่งวัตถุวิ่งตามนิ้ว
+    let startX = 0, startY = 0;
+
+    function handleTouchStart(e) {
+        draggedItem = this;
+        this.style.opacity = '0.7';
+        this.style.position = 'relative';
+        this.style.zIndex = '1000'; // ดันมาข้างหน้าสุดไม่ให้โดนอวัยวะอื่นทับ
+        
+        const touch = e.touches[0];
+        startX = touch.clientX - this.offsetLeft;
+        startY = touch.clientY - this.offsetTop;
+    }
+
+    function handleTouchMove(e) {
+        if (!draggedItem) return;
+        e.preventDefault(); // ป้องกันหน้าจอมือถือขยับเลื่อนตามนิ้วขณะลากเกม
+        
+        const touch = e.touches[0];
+        // ทำให้กล่องคำศัพท์วิ่งขยับตามนิ้วผู้เล่น
+        draggedItem.style.position = 'fixed';
+        draggedItem.style.left = (touch.clientX - 40) + 'px';
+        draggedItem.style.top = (touch.clientY - 20) + 'px';
+    }
+
+    function handleTouchEnd(e) {
+        if (!draggedItem) return;
+        this.style.opacity = '1';
+        this.style.position = 'relative';
+        this.style.left = '';
+        this.style.top = '';
+        this.style.zIndex = '10';
+
+        const touch = e.changedTouches[0];
+        // ซ่อนไอเทมชั่วคราวเพื่อตรวจหา element ที่อยู่ลึกลงไปข้างใต้ ณ จุดปล่อยนิ้ว
+        draggedItem.style.display = 'none';
+        const dropTarget = document.elementFromPoint(touch.clientX, touch.clientY);
+        draggedItem.style.display = 'inline-block';
+
+        if (dropTarget) {
+            const box = dropTarget.closest('.kd-target-box, .kd-items-pool');
+            if (box) {
+                box.appendChild(draggedItem);
+            }
+        }
+        draggedItem = null;
+    }
+
+    function checkGame() {
+        let correctCount = 0;
+        const items = document.querySelectorAll('.kd-item');
+
+        items.forEach(item => {
+            const parentBox = item.parentElement.getAttribute('data-box');
+            const itemType = item.getAttribute('data-type');
+            if (parentBox === itemType) {
+                item.className = "kd-item kd-correct-item";
+                correctCount++;
+            } else if (parentBox) {
+                item.className = "kd-item kd-wrong-item";
+            } else {
+                item.className = "kd-item";
+            }
+        });
+
+        const resultDiv = document.getElementById('kd-result');
+        resultDiv.style.display = 'block';
+        if (correctCount === totalItems) {
+            resultDiv.style.color = '#2f855a';
+            resultDiv.innerHTML = `🎉 ยอดเยี่ยมมากค่ะเด็กๆ! แยกถูกครบทั้งหมด ${correctCount}/${totalItems} คะแนนเต็ม!`;
+        } else {
+            resultDiv.style.color = '#c53030';
+            resultDiv.innerHTML = `👍 เก่งมากค่ะ ลองเช็กจุดที่ผิดแล้วแก้ไขดูนะ ได้คะแนน ${correctCount}/${totalItems}`;
+        }
+    }
+
+    function resetGame() {
+        const pool = document.getElementById('items-pool');
+        const items = document.querySelectorAll('.kd-item');
+        items.forEach(item => {
+            item.className = "kd-item";
+            item.style.position = 'relative';
+            item.style.left = '';
+            item.style.top = '';
+            pool.appendChild(item);
+        });
+        document.getElementById('kd-result').style.display = 'none';
+        shuffleItems();
+    }
+
+    shuffleItems();
+    initDragAndDrop();
+</script>
