@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เกมนักสำรวจหินน้อย ป.1</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+            user-select: none;
+        }
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .game-container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 600px;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            text-align: center;
+            border: 6px solid #ffd166;
+        }
+        h1 {
+            color: #ef476f;
+            font-size: 28px;
+            margin-top: 0;
+        }
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            background: #f8f9fa;
+            padding: 10px 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 18px;
+            color: #073b4c;
+        }
+        .rock-display {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            background: #e9ecef;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 5px dashed #118ab2;
+            padding: 15px;
+        }
+        .question-box {
+            font-size: 22px;
+            font-weight: 600;
+            color: #073b4c;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+        .btn-speak {
+            background: #118ab2;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 8px 18px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-speak:active { transform: scale(0.95); }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .option-btn {
+            background: #ffd166;
+            color: #073b4c;
+            border: none;
+            border-radius: 18px;
+            padding: 18px 10px;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #e0b044;
+            transition: all 0.1s;
+        }
+        .option-btn:hover { background: #ffda85; }
+        .option-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #e0b044;
+        }
+        .option-btn.correct {
+            background: #06d6a0;
+            color: white;
+            box-shadow: 0 5px 0 #04a379;
+        }
+        .option-btn.wrong {
+            background: #ef476f;
+            color: white;
+            box-shadow: 0 5px 0 #c43356;
+        }
+        .feedback {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: 600;
+            min-height: 30px;
+        }
+        .btn-start, .btn-restart {
+            background: #06d6a0;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 40px;
+            font-size: 24px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #04a379;
+            margin-top: 20px;
+        }
+        .btn-start:active, .btn-restart:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #04a379;
+        }
+        .hidden { display: none; }
+        @media (max-width: 480px) {
+            .options-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <div id="start-screen">
+        <h1>🪨 นักสำรวจหินน้อย ป.1</h1>
+        <p style="font-size: 20px; color: #555;">มาสังเกตลักษณะของหินรอบตัวเรากันเถอะ!</p>
+        <div style="font-size: 80px; margin: 20px 0;">🔍🪨✨</div>
+        <button class="btn-start" onclick="startGame()">เริ่มสำรวจเลย!</button>
+    </div>
+
+    <div id="quiz-screen" class="hidden">
+        <div class="header-bar">
+            <span id="question-number">ข้อที่ 1 / 6</span>
+            <span id="score-display">คะแนน: 0 ⭐</span>
+        </div>
+        <button class="btn-speak" onclick="speakQuestion()">🔊 ฟังเสียงโจทย์</button>
+        <div class="rock-display" id="rock-svg"></div>
+        <div class="question-box" id="question-text">คำถามจะแสดงตรงนี้</div>
+        <div class="options-grid" id="options-container"></div>
+        <div class="feedback" id="feedback-text"></div>
+    </div>
+
+    <div id="result-screen" class="hidden">
+        <h1>🎉 สำรวจสำเร็จแล้ว!</h1>
+        <div style="font-size: 70px; margin: 15px 0;">🏆</div>
+        <p style="font-size: 24px; font-weight: 600; color: #073b4c;" id="final-score"></p>
+        <p style="font-size: 18px; color: #555;" id="final-message"></p>
+        <button class="btn-restart" onclick="startGame()">เล่นอีกครั้ง 🔄</button>
+    </div>
+</div>
+<script>
+    const questions = [
+        {
+            question: "หินก้อนนี้มีลักษณะ 'รูปร่าง' เป็นอย่างไร?",
+            svg: `<svg width="130" height="130" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="40" fill="#8d99ae" stroke="#2b2d42" stroke-width="3"/>
+                    <ellipse cx="38" cy="38" rx="10" ry="6" fill="#edf2f4" opacity="0.4" transform="rotate(-30 38 38)"/>
+                  </svg>`,
+            options: ["ทรงกลมมน", "เป็นเหลี่ยมแหลมคม"],
+            answer: 0,
+            explain: "เก่งมาก! หินในแม่น้ำมักถูกน้ำพัดจนมีรูปร่างกลมมน"
+        },
+        {
+            question: "สังเกตดูสิ! หินก้อนนี้มีลักษณะอย่างไร?",
+            svg: `<svg width="130" height="130" viewBox="0 0 100 100">
+                    <path d="M20,60 Q15,25 50,20 Q85,20 85,55 Q80,85 45,85 Q15,80 20,60 Z" fill="#f4a261" stroke="#264653" stroke-width="3"/>
+                    <path d="M18,45 Q50,35 83,45" fill="none" stroke="#e76f51" stroke-width="5"/>
+                    <path d="M20,62 Q50,52 80,62" fill="none" stroke="#2a9d8f" stroke-width="5"/>
+                  </svg>`,
+            options: ["มีลวดลายเป็นชั้น", "ไม่มีลวดลายเลย"],
+            answer: 0,
+            explain: "ถูกต้อง! หินบางชนิดมีลวดลายเป็นชั้นสีที่สวยงาม"
+        },
+        {
+            question: "ถ้าเอามือลูบหินก้อนนี้ที่มีรูพรุนเต็มไปหมด จะรู้สึกอย่างไร?",
+            svg: `<svg width="130" height="130" viewBox="0 0 100 100">
+                    <path d="M25,70 Q10,40 40,20 Q75,15 85,45 Q90,80 55,85 Q30,85 25,70 Z" fill="#adb5bd" stroke="#495057" stroke-width="3"/>
+                    <circle cx="40" cy="40" r="4" fill="#495057"/>
+                    <circle cx="60" cy="35" r="5" fill="#495057"/>
+                    <circle cx="50" cy="55" r="6" fill="#495057"/>
+                    <circle cx="35" cy="62" r="3" fill="#495057"/>
+                    <circle cx="70" cy="58" r="4" fill="#495057"/>
+                  </svg>`,
+            options: ["เนื้อหยาบ ขรุขระ", "เนื้อละเอียด เรียบเนียน"],
+            answer: 0,
+            explain: "ยอดเยี่ยม! หินที่มีรูพรุนจะมีเนื้อหยาบและขรุขระ"
+        },
+        {
+            question: "ถ้าเอาเล็บขูดก้อนหิน จะเกิดอะไรขึ้น?",
+            svg: `<svg width="130" height="130" viewBox="0 0 100 100">
+                    <polygon points="50,15 85,35 75,80 25,80 15,40" fill="#6c757d" stroke="#212529" stroke-width="3"/>
+                    <line x1="40" y1="45" x2="60" y2="55" stroke="#dee2e6" stroke-width="2" stroke-dasharray="4"/>
+                  </svg>`,
+            options: ["หินแข็งมาก ไม่เป็นรอย", "หินนิ่มเหมือนดินน้ำมัน"],
+            answer: 0,
+            explain: "ถูกต้อง! หินเป็นของแข็ง มีความแข็งแรงกว่าเล็บของเรา"
+        },
+        {
+            question: "เปรียบเทียบ 'ก้อนหิน' กับ 'สำลี' ที่มีขนาดเท่ากัน ข้อใดถูกต้อง?",
+            svg: `<svg width="130" height="130" viewBox="0 0 100 100">
+                    <ellipse cx="50" cy="55" rx="38" ry="28" fill="#5c677d" stroke="#001233" stroke-width="3"/>
+                    <text x="50" y="62" font-size="16" fill="white" text-anchor="middle" font-weight="bold">หิน</text>
+                  </svg>`,
+            options: ["หินหนักกว่าสำลี", "หินเบากว่าสำลี"],
+            answer: 0,
+            explain: "เก่งมาก! หินมีเนื้อแน่น จึงมีน้ำหนักมากกว่าสำลี"
+        },
+        {
+            question: "หินในธรรมชาติมีสีแบบใดบ้าง?",
+            svg: `<svg width="130" height="130" viewBox="0 0 100 100">
+                    <circle cx="35" cy="60" r="22" fill="#e63946" stroke="#1d3557" stroke-width="2"/>
+                    <circle cx="65" cy="60" r="22" fill="#f1faee" stroke="#1d3557" stroke-width="2"/>
+                    <circle cx="50" cy="35" r="22" fill="#457b9d" stroke="#1d3557" stroke-width="2"/>
+                  </svg>`,
+            options: ["มีหลายสี เช่น ขาว ดำ น้ำตาล แดง", "มีสีเทาสีเดียวเท่านั้น"],
+            answer: 0,
+            explain: "สุดยอด! หินในธรรมชาติมีหลากหลายสีขึ้นอยู่กับแร่ธาตุในหิน"
+        }
+    ];
+    let currentQuestion = 0;
+    let score = 0;
+    let canAnswer = true;
+
+    function startGame() {
+        currentQuestion = 0;
+        score = 0;
+        document.getElementById('start-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.add('hidden');
+        document.getElementById('quiz-screen').classList.remove('hidden');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        canAnswer = true;
+        const q = questions[currentQuestion];
+        document.getElementById('question-number').innerText = `ข้อที่ ${currentQuestion + 1} / ${questions.length}`;
+        document.getElementById('score-display').innerText = `คะแนน: ${score} ⭐`;
+        document.getElementById('rock-svg').innerHTML = q.svg;
+        document.getElementById('question-text').innerText = q.question;
+        document.getElementById('feedback-text').innerText = '';
+
+        const optionsContainer = document.getElementById('options-container');
+        optionsContainer.innerHTML = '';
+
+        q.options.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = opt;
+            btn.onclick = () => checkAnswer(index, btn);
+            optionsContainer.appendChild(btn);
+        });
+
+        speakQuestion();
+    }
+
+    function checkAnswer(selectedIndex, btnElement) {
+        if (!canAnswer) return;
+        canAnswer = false;
+
+        const q = questions[currentQuestion];
+        const feedback = document.getElementById('feedback-text');
+        const allButtons = document.querySelectorAll('.option-btn');
+
+        if (selectedIndex === q.answer) {
+            score++;
+            btnElement.classList.add('correct');
+            feedback.style.color = '#04a379';
+            feedback.innerText = `✅ ${q.explain}`;
+            speakText("ถูกต้องครับ " + q.explain);
+        } else {
+            btnElement.classList.add('wrong');
+            allButtons[q.answer].classList.add('correct');
+            feedback.style.color = '#ef476f';
+            feedback.innerText = `❌ ยังไม่ถูกนะ ลองดูข้อสีเขียวสิ!`;
+            speakText("ยังไม่ถูกครับ ลองสังเกตดูใหม่นะ");
+        }
+
+        document.getElementById('score-display').innerText = `คะแนน: ${score} ⭐`;
+
+        setTimeout(() => {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }, 3200);
+    }
+
+    function showResult() {
+        document.getElementById('quiz-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.remove('hidden');
+        document.getElementById('final-score').innerText = `หนูได้คะแนน ${score} เต็ม ${questions.length} คะแนน!`;
+
+        let msg = "";
+        if (score === questions.length) {
+            msg = "สุดยอดนักสำรวจหินตัวจริง! ตอบถูกหมดทุกข้อเลย 🌟";
+        } else if (score >= 4) {
+            msg = "เก่งมากเลยครับ สังเกตลักษณะหินได้ดีเยี่ยม 👏";
+        } else {
+            msg = "พยายามได้ดีมาก ลองกดเล่นอีกครั้งเพื่อทบทวนนะ 💪";
+        }
+        document.getElementById('final-message').innerText = msg;
+        speakText(`สำรวจสำเร็จแล้ว หนูได้ ${score} คะแนน`);
+    }
+
+    function speakQuestion() {
+        const q = questions[currentQuestion];
+        const textToRead = `${q.question} ตัวเลือกที่ 1 ${q.options[0]} หรือ ตัวเลือกที่ 2 ${q.options[1]}`;
+        speakText(textToRead);
+    }
+
+    function speakText(text) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'th-TH';
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        }
+    }
+</script>
+</body>
+</html>
