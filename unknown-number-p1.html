@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบฝึกหัด ป.1 เรื่อง ตัวไม่ทราบค่า</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+            user-select: none;
+        }
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            background-color: #fff3b0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 600px;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 6px solid #4cc9f0;
+        }
+        h1 {
+            color: #3a0ca3;
+            font-size: 26px;
+            margin-top: 0;
+        }
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            background: #f0f4f8;
+            padding: 12px 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 18px;
+            color: #1d3557;
+        }
+        .equation-box {
+            background: #f8f9fa;
+            border: 4px dashed #4361ee;
+            border-radius: 20px;
+            padding: 25px 15px;
+            margin: 20px 0;
+            font-size: 42px;
+            font-weight: 700;
+            color: #2b2d42;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .unknown-box {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 75px;
+            height: 75px;
+            background: #ffd166;
+            border: 4px solid #f77f00;
+            border-radius: 15px;
+            color: #d62828;
+            font-size: 40px;
+        }
+        .hint-visual {
+            font-size: 24px;
+            margin-bottom: 20px;
+            min-height: 36px;
+            letter-spacing: 3px;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .option-btn {
+            background: #4cc9f0;
+            color: #ffffff;
+            border: none;
+            border-radius: 18px;
+            padding: 18px;
+            font-size: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #3a86ff;
+            transition: all 0.1s;
+        }
+        .option-btn:hover { background: #56cfe1; }
+        .option-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #3a86ff;
+        }
+        .option-btn.correct {
+            background: #06d6a0;
+            box-shadow: 0 5px 0 #04a379;
+        }
+        .option-btn.wrong {
+            background: #ef476f;
+            box-shadow: 0 5px 0 #c43356;
+        }
+        .feedback {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: 600;
+            min-height: 32px;
+        }
+        .btn-main {
+            background: #f72585;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 40px;
+            font-size: 22px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #b5179e;
+            margin-top: 15px;
+        }
+        .btn-main:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b5179e;
+        }
+        .btn-hint {
+            background: #ff9f1c;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 8px 18px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="start-screen">
+        <h1>🔢 นักสืบตัวเลข ป.1</h1>
+        <p style="font-size: 20px; color: #555;">มาช่วยกันหาตัวเลขที่ซ่อนอยู่ในช่องสี่เหลี่ยมกันเถอะ!</p>
+        <div style="font-size: 65px; margin: 20px 0;">🕵️‍♂️❓🧮</div>
+        <button class="btn-main" onclick="startGame()">เริ่มทำแบบฝึกหัด</button>
+    </div>
+
+    <div id="quiz-screen" class="hidden">
+        <div class="header-bar">
+            <span id="q-progress">ข้อที่ 1 / 10</span>
+            <span id="score-text">คะแนน: 0 ⭐</span>
+        </div>
+
+        <button class="btn-hint" onclick="showVisualHint()">💡 ดูตัวช่วยนับภาพ</button>
+        <div class="hint-visual" id="visual-area"></div>
+
+        <div class="equation-box" id="equation-area"></div>
+
+        <div class="options-grid" id="options-area"></div>
+        <div class="feedback" id="feedback-area"></div>
+    </div>
+
+    <div id="result-screen" class="hidden">
+        <h1>🎉 เก่งมากเลยนักสืบ!</h1>
+        <div style="font-size: 70px; margin: 15px 0;">🏅</div>
+        <p style="font-size: 24px; font-weight: 700; color: #3a0ca3;" id="final-score"></p>
+        <p style="font-size: 18px; color: #555;" id="final-msg"></p>
+        <button class="btn-main" onclick="startGame()">ทำแบบฝึกหัดชุดใหม่ 🔄</button>
+    </div>
+</div>
+<script>
+    const totalQuestions = 10;
+    let currentQ = 0;
+    let score = 0;
+    let currentProblem = {};
+    let canAnswer = true;
+
+    // ฟังก์ชันสร้างโจทย์ตามหลักสูตร ป.1 (บวก-ลบไม่เกิน 20 หาตัวไม่ทราบค่าทุกตำแหน่ง)
+    function generateProblem() {
+        const types = ['add_first', 'add_second', 'sub_first', 'sub_second'];
+        const type = types[Math.floor(Math.random() * types.length)];
+        let a, b, ans, htmlEq, hintText;
+
+        if (type === 'add_first') {
+            // [ ? ] + b = c
+            ans = Math.floor(Math.random() * 10) + 1;
+            b = Math.floor(Math.random() * (18 - ans)) + 1;
+            let c = ans + b;
+            htmlEq = `<div class="unknown-box" id="box-ans">?</div> <span>+</span> <span>${b}</span> <span>=</span> <span>${c}</span>`;
+            hintText = `มีอยู่ ${b} นับเพิ่มอีกเท่าไรจะได้ ${c}`;
+        } else if (type === 'add_second') {
+            // a + [ ? ] = c
+            a = Math.floor(Math.random() * 10) + 1;
+            ans = Math.floor(Math.random() * (18 - a)) + 1;
+            let c = a + ans;
+            htmlEq = `<span>${a}</span> <span>+</span> <div class="unknown-box" id="box-ans">?</div> <span>=</span> <span>${c}</span>`;
+            hintText = `มีอยู่ ${a} นับเพิ่มอีกเท่าไรจะได้ ${c}`;
+        } else if (type === 'sub_first') {
+            // [ ? ] - b = c
+            b = Math.floor(Math.random() * 9) + 1;
+            let c = Math.floor(Math.random() * 10) + 1;
+            ans = b + c;
+            htmlEq = `<div class="unknown-box" id="box-ans">?</div> <span>-</span> <span>${b}</span> <span>=</span> <span>${c}</span>`;
+            hintText = `เอา ${b} มารวมกับ ${c} จะได้ตัวตั้ง`;
+        } else {
+            // a - [ ? ] = c
+            a = Math.floor(Math.random() * 12) + 6;
+            ans = Math.floor(Math.random() * (a - 1)) + 1;
+            let c = a - ans;
+            htmlEq = `<span>${a}</span> <span>-</span> <div class="unknown-box" id="box-ans">?</div> <span>=</span> <span>${c}</span>`;
+            hintText = `มีอยู่ ${a} เอาออกไปเท่าไรจึงจะเหลือ ${c}`;
+        }
+
+        // สร้างตัวเลือก 4 ข้อ (รวมคำตอบที่ถูกต้อง)
+        let choices = new Set([ans]);
+        while (choices.size < 4) {
+            let offset = Math.floor(Math.random() * 7) - 3;
+            let wrong = ans + offset;
+            if (wrong > 0 && wrong <= 20 && wrong !== ans) {
+                choices.add(wrong);
+            }
+        }
+
+        return {
+            htmlEq: htmlEq,
+            answer: ans,
+            hint: hintText,
+            options: Array.from(choices).sort(() => Math.random() - 0.5)
+        };
+    }
+    function startGame() {
+        currentQ = 0;
+        score = 0;
+        document.getElementById('start-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.add('hidden');
+        document.getElementById('quiz-screen').classList.remove('hidden');
+        nextQuestion();
+    }
+
+    function nextQuestion() {
+        canAnswer = true;
+        currentProblem = generateProblem();
+        
+        document.getElementById('q-progress').innerText = `ข้อที่ ${currentQ + 1} / ${totalQuestions}`;
+        document.getElementById('score-text').innerText = `คะแนน: ${score} ⭐`;
+        document.getElementById('equation-area').innerHTML = currentProblem.htmlEq;
+        document.getElementById('visual-area').innerText = '';
+        document.getElementById('feedback-area').innerText = '';
+
+        const optionsArea = document.getElementById('options-area');
+        optionsArea.innerHTML = '';
+
+        currentProblem.options.forEach(num => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = num;
+            btn.onclick = () => checkAnswer(num, btn);
+            optionsArea.appendChild(btn);
+        });
+    }
+
+    function showVisualHint() {
+        const visualArea = document.getElementById('visual-area');
+        visualArea.innerText = `💡 แนวคิด: ${currentProblem.hint}`;
+        visualArea.style.fontSize = '18px';
+        visualArea.style.color = '#d97706';
+    }
+
+    function checkAnswer(selected, btn) {
+        if (!canAnswer) return;
+        canAnswer = false;
+
+        const feedback = document.getElementById('feedback-area');
+        const boxAns = document.getElementById('box-ans');
+        const allBtns = document.querySelectorAll('.option-btn');
+
+        boxAns.innerText = currentProblem.answer;
+        boxAns.style.background = '#06d6a0';
+        boxAns.style.color = '#ffffff';
+        boxAns.style.borderColor = '#04a379';
+
+        if (selected === currentProblem.answer) {
+            score++;
+            btn.classList.add('correct');
+            feedback.style.color = '#04a379';
+            feedback.innerText = '✅ ถูกต้อง! เก่งมากเลยครับ';
+        } else {
+            btn.classList.add('wrong');
+            allBtns.forEach(b => {
+                if (parseInt(b.innerText) === currentProblem.answer) {
+                    b.classList.add('correct');
+                }
+            });
+            feedback.style.color = '#ef476f';
+            feedback.innerText = `❌ ยังไม่ถูกนะ คำตอบคือ ${currentProblem.answer}`;
+        }
+
+        document.getElementById('score-text').innerText = `คะแนน: ${score} ⭐`;
+
+        setTimeout(() => {
+            currentQ++;
+            if (currentQ < totalQuestions) {
+                nextQuestion();
+            } else {
+                showResult();
+            }
+        }, 2000);
+    }
+
+    function showResult() {
+        document.getElementById('quiz-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.remove('hidden');
+        document.getElementById('final-score').innerText = `หนูทำได้ ${score} เต็ม ${totalQuestions} คะแนน!`;
+
+        let msg = "";
+        if (score === totalQuestions) {
+            msg = "สุดยอดนักสืบตัวเลข! ตอบถูกหมดทุกข้อเลย 🌟";
+        } else if (score >= 7) {
+            msg = "เก่งมากเลยครับ เข้าใจเรื่องตัวไม่ทราบค่าแล้ว 👏";
+        } else {
+            msg = "พยายามได้ดีมาก ลองกดทำชุดใหม่เพื่อฝึกฝนอีกนะ 💪";
+        }
+        document.getElementById('final-msg').innerText = msg;
+    }
+</script>
+</body>
+</html>
