@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ใบงานถอดรหัสคำศัพท์คณิตศาสตร์ (ไม่เกิน 100)</title>
+        <meta name="description" content="แจกฟรี! เครื่องมือสร้างใบงานคณิตศาสตร์ ป.1 - ป.2 เรื่องการหาตัวไม่ทราบค่า ผลลัพธ์ไม่เกิน 100 บูรณาการคำศัพท์ภาษาอังกฤษ สร้างโจทย์สุ่มอัตโนมัติ พร้อมสั่งพิมพ์ใช้งานได้ทันที">
+    <meta name="keywords" content="ใบงานคณิตศาสตร์ ป.1, หาตัวไม่ทราบค่า, ประโยคสัญลักษณ์, บวกลบไม่เกิน 100, เกมคณิตศาสตร์, บูรณาการภาษาอังกฤษ, สื่อการสอนประถม, KruDurian">
+    <meta name="author" content="KruDurian">
+    <meta property="og:title" content="ใบงานถอดรหัสคำศัพท์คณิตศาสตร์ (ไม่เกิน 100) - KruDurian">
+    <meta property="og:description" content="สร้างใบงานคณิตศาสตร์หาตัวไม่ทราบค่า สุ่มโจทย์ไม่ซ้ำ พร้อมถอดรหัสคำศัพท์ภาษาอังกฤษ พิมพ์แจกนักเรียนได้ฟรี">
+    <meta property="og:type" content="website">
+
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         * { box-sizing: border-box; font-family: 'Prompt', sans-serif; }
@@ -11,6 +18,7 @@
             margin: 0; padding: 20px;
             background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
             min-height: 100vh; display: flex; justify-content: center; align-items: flex-start;
+            flex-direction: column; align-items: center;
         }
         .container {
             background: #ffffff; width: 100%; max-width: 780px;
@@ -102,6 +110,49 @@
             .slot-number {
                 background: white !important; color: #000 !important; border: 1px solid #333 !important;
             }
+                    /* กล่องเนื้อหา SEO ด้านล่าง */
+        .seo-section {
+            max-width: 780px;
+            width: 100%;
+            margin: 25px auto 0;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px 30px;
+            border-radius: 20px;
+            color: #333;
+            font-size: 15px;
+            line-height: 1.7;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        .seo-section h2 {
+            color: #3a0ca3;
+            font-size: 20px;
+            margin-top: 0;
+        }
+        .seo-section h3 {
+            color: #1d3557;
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+        .seo-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        .seo-tag {
+            background: #e0fbfc;
+            color: #0077b6;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* บังคับซ่อนส่วน SEO ตอนสั่งพิมพ์ */
+        @media print {
+            .seo-section { display: none !important; }
+        }
+
         }
     </style>
 </head>
@@ -283,6 +334,29 @@
 
     window.onload = createWorksheet;
 </script>
+    <footer class="seo-section">
+    <h2>เกี่ยวกับใบงานถอดรหัสคำศัพท์คณิตศาสตร์ (ไม่เกิน 100)</h2>
+    <p>
+        สื่อการสอนและเครื่องมือสร้าง<strong>ใบงานคณิตศาสตร์ระดับชั้นประถมศึกษาปีที่ 1 และ ป.2</strong> เรื่อง <strong>การหาตัวไม่ทราบค่าในประโยคสัญลักษณ์การบวกและการลบ (ผลลัพธ์ไม่เกิน 100)</strong> ออกแบบมาเพื่อช่วยฝึกทักษะการคิดคำนวณควบคู่ไปกับการทบทวน<strong>คำศัพท์ภาษาอังกฤษ</strong>อย่างสนุกสนาน
+    </p>
+    
+    <h3>จุดเด่นของสื่อการสอนชุดนี้</h3>
+    <ul>
+        <li><strong>สุ่มโจทย์อัตโนมัติไม่ซ้ำกัน:</strong> คุณครูสามารถกำหนดคำศัพท์ภาษาอังกฤษที่ต้องการ (3–12 ตัวอักษร) ระบบจะสร้างสมการบวกและลบที่ไม่เกิน 100 ให้ใหม่ทุกครั้ง</li>
+        <li><strong>ฝึกทักษะการสังเกตและการเชื่อมโยง:</strong> นักเรียนต้องคำนวณค่าของตัวอักษรแต่ละตัว แล้วนำผลลัพธ์มาเทียบเพื่อถอดรหัสเป็นคำศัพท์ที่ถูกต้อง</li>
+        <li><strong>รองรับทั้งการเล่นออนไลน์และพิมพ์แจก:</strong> สามารถทำแบบฝึกหัดและตรวจคำตอบผ่านหน้าจอได้ทันที หรือกดปุ่ม <em>"พิมพ์ใบงาน"</em> เพื่อจัดหน้ากระดาษ A4 พร้อมช่องกรอกชื่อ-นามสกุล โดยซ่อนเฉลยให้อัตโนมัติ</li>
+    </ul>
+
+    <div class="seo-tags">
+        <span class="seo-tag">#ใบงานคณิตศาสตร์ป1</span>
+        <span class="seo-tag">#หาตัวไม่ทราบค่า</span>
+        <span class="seo-tag">#บวกลบไม่เกิน100</span>
+        <span class="seo-tag">#สื่อการสอนประถม</span>
+        <span class="seo-tag">#บูรณาการภาษาอังกฤษ</span>
+        <span class="seo-tag">#KruDurian</span>
+    </div>
+</footer>
+
 </body>
 </html>
 
