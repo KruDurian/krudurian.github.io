@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ใบงานถอดรหัสคำศัพท์คณิตศาสตร์ (ไม่เกิน 100)</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; font-family: 'Prompt', sans-serif; }
+        body {
+            margin: 0; padding: 20px;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            min-height: 100vh; display: flex; justify-content: center; align-items: flex-start;
+        }
+        .container {
+            background: #ffffff; width: 100%; max-width: 780px;
+            border-radius: 24px; padding: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15); border: 5px solid #5e60ce;
+        }
+        h1 { color: #3a0ca3; text-align: center; margin-top: 0; font-size: 26px; }
+        .student-info {
+            display: none;
+            justify-content: space-between;
+            border-bottom: 2px solid #333;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        .setup-box {
+            background: #f8f9fa; padding: 20px; border-radius: 16px;
+            border: 2px dashed #4ea8de; margin-bottom: 20px; text-align: center;
+        }
+        input[type="text"].word-box {
+            padding: 12px 15px; font-size: 20px; border-radius: 12px;
+            border: 2px solid #adb5bd; width: 220px; text-align: center;
+            text-transform: lowercase; font-weight: 600;
+        }
+        .btn {
+            background: #5e60ce; color: white; border: none; border-radius: 12px;
+            padding: 12px 20px; font-size: 18px; font-weight: 600; cursor: pointer;
+            box-shadow: 0 4px 0 #3f37c9; transition: 0.1s; margin: 5px;
+        }
+        .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #3f37c9; }
+        .btn-print { background: #f77f00; box-shadow: 0 4px 0 #d62828; }
+        .btn-check { background: #06d6a0; box-shadow: 0 4px 0 #04a379; font-size: 20px; padding: 14px 35px; }
+        .problems-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 14px; margin: 20px 0;
+        }
+        .problem-card {
+            background: #f1faee; border: 2px solid #a8dadc; border-radius: 14px;
+            padding: 12px 18px; display: flex; justify-content: space-between;
+            align-items: center; font-size: 22px; font-weight: 700; color: #1d3557;
+        }
+        .problem-card input {
+            width: 75px; padding: 6px; font-size: 22px; text-align: center;
+            border: 2px solid #457b9d; border-radius: 10px; font-weight: 700;
+        }
+        .answer-word-box {
+            background: #e0fbfc; border: 3px dashed #0077b6; border-radius: 16px;
+            padding: 25px 15px; text-align: center; margin-top: 25px;
+        }
+        .letter-slots {
+            display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 20px 0;
+        }
+        .slot-group {
+            display: flex; flex-direction: column; align-items: center;
+            background: #ffffff; padding: 8px; border-radius: 12px;
+            border: 2px solid #90e0ef;
+        }
+        .letter-input {
+            width: 50px; height: 55px; font-size: 28px; text-align: center;
+            border: 3px solid #0077b6; border-radius: 10px; font-weight: 700;
+            text-transform: lowercase; background: #f8f9fa; margin-bottom: 6px;
+        }
+        .slot-number {
+            font-size: 20px; font-weight: 700; color: #d62828;
+            background: #fff3b0; padding: 2px 10px; border-radius: 8px;
+            border: 1px solid #fcbf49;
+        }
+        .correct-bg { background-color: #d8f3dc !important; border-color: #2d6a4f !important; }
+        .wrong-bg { background-color: #ffccd5 !important; border-color: #c9184a !important; }
+        .hidden { display: none; }
+
+        /* ตั้งค่าเฉพาะตอนสั่งพิมพ์ (Print) */
+        @media print {
+            body { background: white !important; padding: 0 !important; }
+            .container {
+                box-shadow: none !important; border: none !important;
+                max-width: 100% !important; padding: 10px !important;
+            }
+            /* ซ่อนกล่องตั้งค่าคำศัพท์, ปุ่มกดทั้งหมด และข้อความตรวจคำตอบ */
+            .setup-box, .btn, #result-msg { display: none !important; }
+            /* แสดงหัวกระดาษ ชื่อ-สกุล ชั้น เลขที่ */
+            .student-info { display: flex !important; }
+            .problem-card, .answer-word-box, .slot-group {
+                background: white !important; border-color: #333 !important;
+            }
+            .problem-card input, .letter-input {
+                border: 2px solid #333 !important; background: white !important;
+            }
+            .slot-number {
+                background: white !important; color: #000 !important; border: 1px solid #333 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- ส่วนหัวกระดาษที่จะโผล่เฉพาะตอนสั่งพิมพ์ -->
+    <div class="student-info">
+        <span>ชื่อ-นามสกุล ...........................................................</span>
+        <span>ชั้น ป.1/..... เลขที่ ........</span>
+    </div>
+
+    <h1>🕵️‍♂️ ใบงานถอดรหัสคำศัพท์คณิตศาสตร์</h1>
+
+    <!-- กล่องตั้งค่าคำศัพท์ (จะถูกซ่อนอัตโนมัติตอนกดพิมพ์) -->
+    <div class="setup-box">
+        <div style="font-size: 18px; font-weight: 600; margin-bottom: 10px;">
+            👩‍🏫 กำหนดคำศัพท์ภาษาอังกฤษที่ต้องการ (3 - 12 ตัวอักษร):
+        </div>
+        <input type="text" class="word-box" id="word-input" value="doctor" maxlength="12" placeholder="พิมพ์คำศัพท์ที่นี่">
+        <button class="btn" onclick="createWorksheet()">สร้างโจทย์ใหม่ 🎲</button>
+        <button class="btn btn-print" onclick="printWorksheet()">🖨️ พิมพ์ใบงาน</button>
+    </div>
+
+    <div id="worksheet-area" class="hidden">
+        <div style="font-size: 18px; font-weight: 600; color: #1d3557;">
+            ตอนที่ 1: หาค่าของตัวอักษรไม่ทราบค่าในแต่ละข้อ (ผลลัพธ์ไม่เกิน 100)
+        </div>
+        <div class="problems-grid" id="problems-container"></div>
+
+        <div class="answer-word-box">
+            <div style="font-size: 18px; font-weight: 700; color: #000;">
+                ตอนที่ 2: นำตัวอักษรที่คำนวณได้ มาใส่ในช่องว่างให้ตรงกับตัวเลขด้านล่าง
+            </div>
+            <div class="letter-slots" id="slots-container"></div>
+            <button class="btn btn-check" onclick="checkAll()">ตรวจคำตอบ ✅</button>
+            <div id="result-msg" style="font-size: 22px; font-weight: 700; margin-top: 15px;"></div>
+        </div>
+    </div>
+</div>
+  <script>
+    let targetWord = "";
+    let uniqueProblems = [];
+    let letterToNumber = {};
+
+    function createWorksheet() {
+        const rawInput = document.getElementById('word-input').value.trim().toLowerCase();
+        if (!/^[a-z]{3,12}$/.test(rawInput)) {
+            alert("กรุณาพิมพ์คำศัพท์ภาษาอังกฤษ A-Z ความยาว 3 ถึง 12 ตัวอักษรครับ");
+            return;
+        }
+
+        targetWord = rawInput;
+        uniqueProblems = [];
+        letterToNumber = {};
+        document.getElementById('result-msg').innerText = "";
+
+        let uniqueLetters = Array.from(new Set(targetWord.split('')));
+        let usedNumbers = new Set();
+
+        uniqueLetters.forEach(char => {
+            let num;
+            do {
+                num = Math.floor(Math.random() * 86) + 5;
+            } while (usedNumbers.has(num));
+            usedNumbers.add(num);
+            letterToNumber[char] = num;
+
+            uniqueProblems.push({
+                letter: char,
+                answer: num,
+                equation: generateEquation(char, num)
+            });
+        });
+
+        uniqueProblems.sort(() => Math.random() - 0.5);
+        renderWorksheet();
+    }
+
+    function generateEquation(v, ans) {
+        const type = Math.floor(Math.random() * 4);
+        if (type === 0) {
+            let total = ans + Math.floor(Math.random() * (99 - ans)) + 1;
+            let rem = total - ans;
+            return `${total} - ${v} = ${rem}`;
+        } else if (type === 1) {
+            let add = Math.floor(Math.random() * (99 - ans)) + 1;
+            let sum = ans + add;
+            return `${v} + ${add} = ${sum}`;
+        } else if (type === 2) {
+            let add = Math.floor(Math.random() * (99 - ans)) + 1;
+            let sum = add + ans;
+            return `${add} + ${v} = ${sum}`;
+        } else {
+            let sub = Math.floor(Math.random() * (ans - 2)) + 2;
+            let rem = ans - sub;
+            return `${v} - ${sub} = ${rem}`;
+        }
+    }
+    function renderWorksheet() {
+        document.getElementById('worksheet-area').classList.remove('hidden');
+
+        const pContainer = document.getElementById('problems-container');
+        pContainer.innerHTML = '';
+        uniqueProblems.forEach((item, idx) => {
+            pContainer.innerHTML += `
+                <div class="problem-card">
+                    <span>${idx + 1}) ${item.equation}</span>
+                    <div>
+                        <span>${item.letter} = </span>
+                        <input type="number" id="ans-${idx}" min="0" max="100">
+                    </div>
+                </div>
+            `;
+        });
+
+        const sContainer = document.getElementById('slots-container');
+        sContainer.innerHTML = '';
+        for (let i = 0; i < targetWord.length; i++) {
+            let char = targetWord[i];
+            let numValue = letterToNumber[char];
+            sContainer.innerHTML += `
+                <div class="slot-group">
+                    <input type="text" class="letter-input" id="slot-${i}" maxlength="1">
+                    <span class="slot-number">${numValue}</span>
+                </div>
+            `;
+        }
+    }
+
+    // ฟังก์ชันสั่งพิมพ์ (ล้างตัวเลข/ตัวอักษรที่ค้างอยู่ในช่องก่อนพิมพ์ เพื่อไม่ให้เฉลยติดไปในกระดาษ)
+    function printWorksheet() {
+        document.querySelectorAll('input[type="number"], .letter-input').forEach(el => {
+            el.value = '';
+            el.classList.remove('correct-bg', 'wrong-bg');
+        });
+        document.getElementById('result-msg').innerText = '';
+        window.print();
+    }
+
+    function checkAll() {
+        let allCorrect = true;
+
+        uniqueProblems.forEach((item, idx) => {
+            const numInput = document.getElementById(`ans-${idx}`);
+            const userNum = parseInt(numInput.value);
+            numInput.classList.remove('correct-bg', 'wrong-bg');
+
+            if (userNum === item.answer) {
+                numInput.classList.add('correct-bg');
+            } else {
+                numInput.classList.add('wrong-bg');
+                allCorrect = false;
+            }
+        });
+
+        for (let i = 0; i < targetWord.length; i++) {
+            const charInput = document.getElementById(`slot-${i}`);
+            const userChar = charInput.value.trim().toLowerCase();
+            charInput.classList.remove('correct-bg', 'wrong-bg');
+
+            if (userChar === targetWord[i]) {
+                charInput.classList.add('correct-bg');
+            } else {
+                charInput.classList.add('wrong-bg');
+                allCorrect = false;
+            }
+        }
+
+        const msgBox = document.getElementById('result-msg');
+        if (allCorrect) {
+            msgBox.style.color = '#04a379';
+            msgBox.innerText = `🎉 ยอดเยี่ยม! ถอดรหัสคำว่า "${targetWord.toUpperCase()}" ถูกต้องทั้งหมด!`;
+        } else {
+            msgBox.style.color = '#e63946';
+            msgBox.innerText = `❌ ยังมีบางช่องไม่ถูกต้อง ลองตรวจสอบช่องสีแดงดูนะ!`;
+        }
+    }
+
+    window.onload = createWorksheet;
+</script>
+</body>
+</html>
+
