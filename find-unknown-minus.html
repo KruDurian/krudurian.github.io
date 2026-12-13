@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>หาตัวไม่ทราบค่า ป.1–ป.2 (99 - □ = 45)</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --dot: #d7dfea;
+    --blue: #2f6fed;
+    --blue-fill: #dce8ff;
+    --orange: #d94e07;
+    --orange-fill: #fde6d9;
+    --ink: #1e2430;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px;
+    font-family: "Sarabun", "Noto Sans Thai", "Segoe UI", sans-serif;
+    background: #eef2f7;
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+  }
+  .app {
+    width: 100%;
+    max-width: 820px;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(20, 35, 65, 0.08);
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .title { font-size: 20px; font-weight: 700; }
+  .badge {
+    background: var(--blue-fill);
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .stage {
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    border: 2px solid #e1e7f0;
+    border-radius: 16px;
+    padding: 16px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .speech-box {
+    margin-top: 14px;
+    background: #fff9f2;
+    border: 2px solid #f7d6be;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 19px;
+    line-height: 1.55;
+    min-height: 74px;
+    display: flex;
+    align-items: center;
+  }
+  .controls {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  button {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    background: #e9eef6;
+    color: var(--ink);
+  }
+  button.primary { background: var(--blue); color: #fff; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .voice-toggle {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .fade { transition: opacity 0.45s ease, transform 0.65s ease; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="title">หาตัวไม่ทราบค่าการลบแบบไม่กังวล (ป.1–ป.2)</div>
+    <div class="badge" id="stepBadge">ขั้นที่ 1 / 6</div>
+  </div>
+
+  <div class="stage">
+    <svg viewBox="0 0 760 350" aria-label="แอนิเมชันสมการ 99 - ช่องสี่เหลี่ยม = 45">
+      <g id="topRow">
+        <circle id="topCircle99" class="fade" opacity="0" cx="145" cy="90" r="52"
+                fill="var(--blue-fill)" stroke="var(--blue)" stroke-width="4.5"/>
+        <text id="topNum99" x="145" y="106" text-anchor="middle" font-size="48" font-weight="800" fill="#1e2430">99</text>
+
+        <line x1="205" y1="90" x2="235" y2="90" stroke="#3b4252" stroke-width="8" stroke-linecap="round"/>
+
+        <g id="topDBox" class="fade" opacity="0">
+          <path d="M 272 38 L 294 38 A 48 52 0 0 1 294 142 L 272 142 Z"
+                fill="var(--orange-fill)" stroke="var(--orange)" stroke-width="4.5" stroke-linejoin="round"/>
+        </g>
+        <rect id="topBox" x="285" y="64" width="44" height="50" rx="8"
+              fill="none" stroke="#1e2430" stroke-width="4.5"/>
+
+        <text x="410" y="105" text-anchor="middle" font-size="46" font-weight="800" fill="#1e2430">=</text>
+
+        <g id="topD45" class="fade" opacity="0">
+          <path d="M 476 38 L 498 38 A 48 52 0 0 1 498 142 L 476 142 Z"
+                fill="var(--orange-fill)" stroke="var(--orange)" stroke-width="4.5" stroke-linejoin="round"/>
+        </g>
+        <text id="topNum45" x="512" y="106" text-anchor="middle" font-size="48" font-weight="800" fill="#1e2430">45</text>
+
+        <g id="labelBlue" class="fade" opacity="0">
+          <rect x="42" y="156" width="206" height="34" rx="17" fill="#f1f6ff" stroke="var(--blue)" stroke-width="2.5"/>
+          <text x="145" y="179" text-anchor="middle" font-size="18" font-weight="700" fill="var(--blue)">วงกลม = whole (ตัวตั้ง)</text>
+        </g>
+        <g id="labelOrange" class="fade" opacity="0">
+          <rect x="262" y="156" width="320" height="34" rx="17" fill="#fff5ef" stroke="var(--orange)" stroke-width="2.5"/>
+          <text x="422" y="179" text-anchor="middle" font-size="18" font-weight="700" fill="var(--orange)">ครึ่งวงกลม (D) = part (ตัวที่เหลือ)</text>
+        </g>
+      </g>
+
+      <g id="bottomRow">
+        <g id="botCircle" class="fade" opacity="0">
+          <circle cx="170" cy="274" r="50" fill="var(--blue-fill)" stroke="var(--blue)" stroke-width="4.5"/>
+          <text id="botNum99" class="fade" opacity="0" x="170" y="290" text-anchor="middle" font-size="46" font-weight="800" fill="var(--blue)">99</text>
+        </g>
+
+        <line id="botMinus" class="fade" opacity="0" x1="248" y1="274" x2="282" y2="274"
+              stroke="#1e2430" stroke-width="9" stroke-linecap="round"/>
+
+        <g id="botDMid" class="fade" opacity="0">
+          <path d="M 314 224 L 336 224 A 46 50 0 0 1 336 324 L 314 324 Z"
+                fill="var(--orange-fill)" stroke="var(--orange)" stroke-width="4.5" stroke-linejoin="round"/>
+          <text id="botNum45" class="fade" opacity="0" x="348" y="290" text-anchor="middle" font-size="46" font-weight="800" fill="var(--orange)">45</text>
+        </g>
+
+        <text id="botEq" class="fade" opacity="0" x="438" y="290" text-anchor="middle" font-size="48" font-weight="800" fill="#1e2430">=</text>
+
+        <g id="botDRight" class="fade" opacity="0">
+          <path d="M 484 224 L 506 224 A 46 50 0 0 1 506 324 L 484 324 Z"
+                fill="var(--orange-fill)" stroke="var(--orange)" stroke-width="4.5" stroke-linejoin="round"/>
+          <rect x="496" y="250" width="42" height="48" rx="8"
+                fill="none" stroke="var(--orange)" stroke-width="4.5"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="speech-box" id="caption"></div>
+
+  <div class="controls">
+    <button id="prevBtn">ย้อนกลับ</button>
+    <button id="playBtn" class="primary">เล่นอัตโนมัติ</button>
+    <button id="nextBtn">ขั้นถัดไป</button>
+    <button id="speakBtn">ฟังเสียงซ้ำ</button>
+    <label class="voice-toggle">
+      <input type="checkbox" id="voiceCheck" checked />
+      เปิดเสียงพูด
+    </label>
+  </div>
+</div>
+<script>
+const steps = [
+  {
+    caption: "เจอประโยคสัญลักษณ์การลบ 99 ลบช่องสี่เหลี่ยม เท่ากับ 45 ไม่ต้องกังวลนะ จำไว้ว่า ตัวตั้ง คือ วงกลม และวงกลมก็คือ whole",
+    apply() {
+      show("topCircle99", 0); show("topDBox", 0); show("topD45", 0);
+      show("labelBlue", 0); show("labelOrange", 0);
+      color("topNum99", "#1e2430"); color("topNum45", "#1e2430");
+      stroke("topBox", "#1e2430");
+      show("botCircle", 0); show("botNum99", 0); show("botMinus", 0);
+      show("botDMid", 0); show("botNum45", 0); show("botEq", 0);
+      show("botDRight", 0);
+    }
+  },
+  {
+    caption: "ใส่ชุดวงกลมสีน้ำเงินล้อมรอบตัวตั้ง 99 ไว้ก่อน จำง่าย ๆ เลยว่า วงกลมคือ whole เสร็จแล้วหนึ่งตัว!",
+    apply() {
+      steps[0].apply();
+      show("topCircle99", 1); show("labelBlue", 1);
+      color("topNum99", "#2f6fed");
+    }
+  },
+  {
+    caption: "วาดครึ่งวงกลมรูปตัว D สีส้มล้อมรอบ 2 ตัวที่เหลือ คือ ช่องสี่เหลี่ยม กับ 45 ทั้งสองตัวนี้ก็คือ part โดยไม่ต้องคิดเลย",
+    apply() {
+      steps[1].apply();
+      show("topDBox", 1); show("topD45", 1); show("labelOrange", 1);
+      stroke("topBox", "#d94e07"); color("topNum45", "#d94e07");
+    }
+  },
+  {
+    caption: "ย้ายช่องสี่เหลี่ยม พร้อมชุดครึ่งวงกลมที่สวมไว้ มาอยู่ด้านขวาของเครื่องหมายเท่ากับเพียงตัวเดียว จะได้เป็นรูปที่คุ้นเคย",
+    apply() {
+      steps[2].apply();
+      show("botEq", 1);
+      const right = document.getElementById("botDRight");
+      right.style.transform = "translate(-212px, -186px)";
+      right.style.opacity = "1";
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          right.style.transform = "translate(0px, 0px)";
+        });
+      });
+    }
+  },
+  {
+    caption: "ต่อจากนั้นนึกถึงความจริงว่า ทำอย่างไรให้ได้ครึ่งวงกลม ก็ต้องเอา วงกลม ลบ ครึ่งวงกลม จะได้ครึ่งวงกลมแบบนี้",
+    apply() {
+      steps[2].apply();
+      show("botEq", 1); show("botDRight", 1);
+      document.getElementById("botDRight").style.transform = "translate(0px, 0px)";
+      show("botCircle", 1); show("botMinus", 1); show("botDMid", 1);
+    }
+  },
+  {
+    caption: "จากนั้นเอาตัวเลขด้านบนมาใส่ วงกลมคือ 99 ครึ่งวงกลมคือ 45 จะได้ 99 ลบ 45 เท่ากับช่องสี่เหลี่ยม ต่อไปก็หาคำตอบตามปกติได้เลย!",
+    apply() {
+      steps[4].apply();
+      show("botNum99", 1); show("botNum45", 1);
+    }
+  }
+];
+
+let current = 0;
+let autoPlaying = false;
+let timer = null;
+
+function show(id, op) {
+  document.getElementById(id).style.opacity = String(op);
+}
+function color(id, c) {
+  document.getElementById(id).setAttribute("fill", c);
+}
+function stroke(id, c) {
+  document.getElementById(id).setAttribute("stroke", c);
+}
+
+function speak(text, onEnd) {
+  if (!("speechSynthesis" in window)) {
+    if (onEnd) timer = setTimeout(onEnd, 3500);
+    return;
+  }
+  window.speechSynthesis.cancel();
+  if (!document.getElementById("voiceCheck").checked) {
+    if (onEnd) timer = setTimeout(onEnd, 3200);
+    return;
+  }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "th-TH";
+  u.rate = 0.92;
+  u.pitch = 1.05;
+  u.onend = () => { if (onEnd) timer = setTimeout(onEnd, 650); };
+  u.onerror = () => { if (onEnd) timer = setTimeout(onEnd, 3000); };
+  window.speechSynthesis.speak(u);
+}
+
+function render(index, chainNext = false) {
+  clearTimeout(timer);
+  current = index;
+  const s = steps[current];
+  s.apply();
+  document.getElementById("caption").textContent = s.caption;
+  document.getElementById("stepBadge").textContent = `ขั้นที่ ${current + 1} / ${steps.length}`;
+  document.getElementById("prevBtn").disabled = current === 0;
+  document.getElementById("nextBtn").disabled = current === steps.length - 1;
+
+  speak(s.caption, () => {
+    if (chainNext && autoPlaying) {
+      if (current < steps.length - 1) {
+        render(current + 1, true);
+      } else {
+        stopAuto();
+      }
+    }
+  });
+}
+
+function stopAuto() {
+  autoPlaying = false;
+  clearTimeout(timer);
+  document.getElementById("playBtn").textContent = "เล่นอัตโนมัติ";
+}
+
+document.getElementById("prevBtn").onclick = () => {
+  stopAuto();
+  if (current > 0) render(current - 1);
+};
+document.getElementById("nextBtn").onclick = () => {
+  stopAuto();
+  if (current < steps.length - 1) render(current + 1);
+};
+document.getElementById("speakBtn").onclick = () => {
+  speak(steps[current].caption);
+};
+document.getElementById("playBtn").onclick = () => {
+  if (autoPlaying) {
+    stopAuto();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  } else {
+    autoPlaying = true;
+    document.getElementById("playBtn").textContent = "หยุดชั่วคราว";
+    render(current === steps.length - 1 ? 0 : current, true);
+  }
+};
+
+steps[0].apply();
+document.getElementById("caption").textContent = steps[0].caption;
+document.getElementById("prevBtn").disabled = true;
+</script>
+</body>
+</html>
