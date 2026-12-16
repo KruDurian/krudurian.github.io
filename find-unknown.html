@@ -115,6 +115,90 @@
 </style>
 </head>
 <body>
+  <!-- ================= แถบปุ่มสลับแบบฝึกหัดหาตัวไม่ทราบค่า ป.1–ป.2 ================= -->
+<nav class="lesson-nav-bar">
+    <div class="lesson-nav-title">🎯 เลือกฝึกหาตัวไม่ทราบค่าให้ครบทั้ง 3 แบบ:</div>
+    <div class="lesson-nav-links">
+        <a href="find-unknown.html" class="lesson-link add">
+            <span class="badge">แบบที่ 1 (การบวก)</span>
+            <strong>55 + □ = 72</strong>
+        </a>
+        <a href="find-unknown-minus.html" class="lesson-link sub-part">
+            <span class="badge">แบบที่ 2 (หาตัวลบ)</span>
+            <strong>99 - □ = 45</strong>
+        </a>
+        <a href="sub-missing-whole.html" class="lesson-link sub-whole">
+            <span class="badge">แบบที่ 3 (หาตัวตั้ง)</span>
+            <strong>□ - 45 = 54</strong>
+        </a>
+    </div>
+</nav>
+
+<style>
+    .lesson-nav-bar {
+        background: #ffffff;
+        border: 2px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 16px 20px;
+        margin: 16px auto;
+        max-width: 820px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        text-align: center;
+    }
+    .lesson-nav-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #334155;
+        margin-bottom: 12px;
+    }
+    .lesson-nav-links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 12px;
+    }
+    .lesson-link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 10px 14px;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        border: 2px solid transparent;
+    }
+    .lesson-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .lesson-link .badge {
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 4px;
+        opacity: 0.85;
+    }
+    .lesson-link strong {
+        font-size: 1.25rem;
+        letter-spacing: 0.5px;
+    }
+
+    /* แยกโทนสีให้เด็กจำง่าย */
+    .lesson-link.add {
+        background: #f0fdf4;
+        border-color: #86efac;
+        color: #166534;
+    }
+    .lesson-link.sub-part {
+        background: #eff6ff;
+        border-color: #93c5fd;
+        color: #1e40af;
+    }
+    .lesson-link.sub-whole {
+        background: #fffbeb;
+        border-color: #fcd34d;
+        color: #92400e;
+    }
+</style>
+
 <div class="app">
   <div class="header">
     <div class="title">หาตัวไม่ทราบค่าแบบไม่กังวล (ป.1–ป.2)</div>
