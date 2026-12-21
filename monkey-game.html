@@ -38,6 +38,56 @@
         </div>
     </div>
 </div>
+<!-- ส่วนเนื้อหา SEO ด้านล่างตัวเกม -->
+<section class="seo-content" style="max-width: 720px; margin: 30px auto; padding: 25px; background-color: #fffdf5; border: 2px dashed #e6c229; border-radius: 15px; color: #4a4a4a; line-height: 1.7;">
+  
+  <h1 style="font-size: 1.4rem; color: #b8860b; margin-top: 0; margin-bottom: 12px;">
+    เกมลิงจ๋อตามล่าหาตัวไม่ทราบค่า: สื่อการสอนคณิตศาสตร์ออนไลน์ โดย KruDurian
+  </h1>
+  
+  <p style="margin-bottom: 15px;">
+    <strong>เกมลิงจ๋อตามล่าหาตัวไม่ทราบค่า</strong> เป็นเกมการศึกษาออนไลน์จากคลังสื่อการสอน <strong>KruDurian</strong> ออกแบบมาสำหรับนักเรียนระดับชั้นประถมศึกษาตอนต้น (ป.1 - ป.2) เพื่อฝึกทักษะการคิดคำนวณและ<strong>การหาตัวเลขที่หายไปในประโยคสัญลักษณ์</strong> (ผลลัพธ์ไม่เกิน 20) ผ่านรูปแบบเกมผจญภัยที่สนุกสนานและเข้าใจง่าย
+  </p>
+
+  <h2 style="font-size: 1.2rem; color: #b8860b; margin-top: 20px; margin-bottom: 8px;">
+    วิธีเล่นเกมหาตัวไม่ทราบค่า
+  </h2>
+  <ol style="padding-left: 20px; margin-bottom: 15px;">
+    <li>สังเกตโจทย์ประโยคสัญลักษณ์ที่กำหนดให้ เช่น <code>[ ? ] + 9 = 17</code></li>
+    <li>คำนวณหาตัวเลขที่ถูกต้องเพื่อแทนค่าลงในช่องสี่เหลี่ยม</li>
+    <li>พิมพ์ตัวเลขคำตอบลงในช่อง <strong>"เติมเลขในช่องว่าง"</strong> แล้วกดปุ่ม <strong>"ส่งคำตอบ"</strong></li>
+    <li>เมื่อตอบถูก เจ้าลิงจ๋อจะเดินข้ามก้อนหินไปข้างหน้าทีละก้าว ตอบให้ครบ 5 ข้อเพื่อเปิดทางไปเก็บกล้วย!</li>
+  </ol>
+
+  <h2 style="font-size: 1.2rem; color: #b8860b; margin-top: 20px; margin-bottom: 8px;">
+    ประโยชน์ของสื่อการสอนชุดนี้
+  </h2>
+  <ul style="padding-left: 20px; margin-bottom: 0;">
+    <li><strong>ฝึกทักษะการแก้ปัญหาทางคณิตศาสตร์:</strong> เข้าใจความสัมพันธ์ของการบวกและการลบเบื้องต้น</li>
+    <li><strong>เรียนรู้ผ่านการเล่น (Game-Based Learning):</strong> ลดความตึงเครียดในการเรียนวิชาคณิตศาสตร์ สร้างแรงจูงใจให้เด็กอยากฝึกฝน</li>
+    <li><strong>ใช้งานได้ทุกอุปกรณ์:</strong> รองรับการเล่นผ่านคอมพิวเตอร์ แท็บเล็ต และสมาร์ตโฟน เหมาะสำหรับใช้เป็นสื่อประกอบการสอนในห้องเรียนหรือทบทวนบทเรียนที่บ้าน</li>
+  </ul>
+
+</section>
+
+<!-- ข้อมูลโครงสร้าง (Schema Markup) ช่วยให้ Google เข้าใจว่าเป็นเกมการศึกษา -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "เกมลิงจ๋อตามล่าหาตัวไม่ทราบค่า",
+  "description": "เกมฝึกทักษะคณิตศาสตร์การหาตัวเลขที่หายไปในประโยคสัญลักษณ์การบวกและการลบ ผลลัพธ์ไม่เกิน 20 โดย KruDurian",
+  "educationalLevel": "ประถมศึกษาตอนต้น (ป.1 - ป.2)",
+  "learningResourceType": "Educational Game",
+  "inLanguage": "th",
+  "url": "https://krudurian.github.io/monkey-game.html",
+  "author": {
+    "@type": "Person",
+    "name": "KruDurian"
+  }
+}
+</script>
+
 <!--1-->
 <!-- ระบบควบคุมเกมลิงจ๋อและสุ่มโจทย์ตัวไม่ทราบค่า -->
 <script>
